@@ -29,7 +29,7 @@
 .resultsSummary { margin-bottom: 12px; color: var(--text-muted); font-size: 13px; }
 .resultsSummary strong { color: var(--accent-text); font-weight: 650; }
 .resultsHint { display: none; }
-.listPanel { min-height: 270px; padding: 3px; overflow: visible; scroll-margin-top: calc(var(--header-height) + 16px); }
+.listPanel { min-height: 270px; max-height: 360px; padding: 3px 8px 3px 3px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold) var(--surface); scroll-margin-top: calc(var(--header-height) + 16px); }
 .storeList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .storeItem { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 14px 18px; padding: 18px; border: 3px solid var(--store-border); border-radius: 6px; background: var(--surface); transition: background-color 0.2s, border-color 0.2s; }
 .storeItem:hover { border-color: var(--gold-light); }
@@ -47,7 +47,7 @@
 .storeActions, .cardActions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: 16px; }
 .storeAddress { grid-column: 1 / -1; }
 .storeActions { grid-column: 1 / -1; margin-top: 0; padding-top: 6px; border-top: 1px solid var(--store-rule); }
-.pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.pagination { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
 .pagination button { min-width: 64px; min-height: 44px; padding: 8px 14px; border: 2px solid var(--store-border); border-radius: 4px; background: var(--surface); color: var(--ivory); font-size: 13px; }
 .pagination button:hover:not(:disabled) { border-color: var(--gold-light); background: var(--accent-tint); }
 .pagination button:disabled { opacity: 0.4; }
@@ -65,7 +65,7 @@ a.phone:hover { color: var(--accent-text); }
 .retry { margin-top: 8px; min-height: 44px; padding-inline: 18px; font-size: 13px; }
 .locationNotice { margin-top: 12px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 .tabs, .backToList { display: none; }
-.mapPanel { position: sticky; top: calc(var(--header-height) + 16px); align-self: start; min-width: 0; height: min(780px, calc(100svh - var(--header-height) - 132px)); min-height: min(540px, calc(100svh - var(--header-height) - 132px)); overflow: hidden; border: 3px solid var(--store-border); border-radius: 8px; background: var(--surface); color-scheme: light; scroll-margin-top: calc(var(--header-height) + 12px); }
+.mapPanel { position: relative; align-self: start; min-width: 0; height: min(780px, calc(100svh - var(--header-height) - 132px)); min-height: min(540px, calc(100svh - var(--header-height) - 132px)); overflow: hidden; border: 3px solid var(--store-border); border-radius: 8px; background: var(--surface); color-scheme: light; scroll-margin-top: calc(var(--header-height) + 12px); }
 .mapCanvas { position: absolute; inset: 0; }
 .mapState { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; gap: 14px; color: var(--text-muted); background: var(--surface); font-size: 14px; text-align: center; }
 .mapState .mapStateTitle { margin-top: 4px; color: var(--ivory); font-size: 18px; }
@@ -107,7 +107,9 @@ a.phone:hover { color: var(--accent-text); }
   .tabs button { flex: 1; min-height: 48px; padding: 12px 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; }
   .tabs button + button { border-left: 1px solid var(--store-rule); }
   .tabs button[aria-selected="true"] { border-bottom-color: var(--gold-light); color: var(--accent-text); background: var(--accent-tint); }
-  .listPanel { min-height: 280px; }
+  .listPanel { min-height: 280px; max-height: none; padding: 3px; overflow: visible; }
+  .outsidePage { display: none; }
+  .pagination { display: flex; }
   .mobileHidden { display: none; }
   .resultsSummary { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; margin-bottom: 12px; }
   .resultsHint { display: inline; font-size: 11px; }
@@ -144,3 +146,6 @@ a.phone:hover { color: var(--accent-text); }
 @media (prefers-reduced-motion: reduce) {
   .storeItem, .storeSelect svg { transition: none; }
 }
+
+.listPanel::-webkit-scrollbar { display: block; width: 5px; }
+.listPanel::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }

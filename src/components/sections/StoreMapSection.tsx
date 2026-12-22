@@ -88,7 +88,6 @@ export function StoreMapSection({
   const pageCount = Math.max(1, Math.ceil(filteredStores.length / STORES_PER_PAGE));
   const currentPage = Math.min(listPage, pageCount);
   const pageStart = (currentPage - 1) * STORES_PER_PAGE;
-  const pagedStores = filteredStores.slice(pageStart, pageStart + STORES_PER_PAGE);
   const selectedStore = useMemo(() => filteredStores.find((store) => store.id === selectedId) ?? null, [filteredStores, selectedId]);
   const missingCoordinates = filteredStores.filter((store) => store.address.trim() && !hasStoreCoordinates(store)).length;
   const missingAddresses = filteredStores.filter((store) => !store.address.trim()).length;
@@ -438,8 +437,8 @@ export function StoreMapSection({
               <div className={styles.empty}><p>검색 결과가 없습니다.</p><span>다른 지역이나 매장명으로 검색해보세요.</span><button type="button" className={`button button-secondary ${styles.retry}`} onClick={() => updateQuery("")}>전체 매장 보기</button></div>
             ) : (
               <ul className={styles.storeList}>
-                {pagedStores.map((store) => (
-                  <li key={store.id} className={`${styles.storeItem} ${selectedId === store.id ? styles.storeSelected : ""}`}>
+                {filteredStores.map((store, index) => (
+                  <li key={store.id} className={`${styles.storeItem} ${selectedId === store.id ? styles.storeSelected : ""} ${index < pageStart || index >= pageStart + STORES_PER_PAGE ? styles.outsidePage : ""}`}>
                     <div className={styles.storeBrand} aria-hidden="true">
                       <Image src="/images/logos/ddukson-gukbap.png" alt="" width={100} height={40} sizes="(max-width: 499px) 64px, 80px" />
                     </div>
