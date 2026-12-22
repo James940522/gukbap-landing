@@ -46,6 +46,14 @@ test("server-provided store name, address and telephone are present before API o
   const errorHtml = renderToStaticMarkup(react.createElement(StoreMapSection, { initialStores: [], initialError: true }));
   assert.ok(errorHtml.includes("매장 정보를 불러오지 못했습니다."));
   assert.ok(!errorHtml.includes("매장 정보를 준비하고 있습니다."));
+  const pendingHtml = renderToStaticMarkup(react.createElement(StoreMapSection, {
+    initialStores: [{ ...store, id: "pending", region: "", address: "", latitude: null, longitude: null, phone: "", coordinateStatus: "missing" }],
+  }));
+  assert.ok(pendingHtml.includes("테스트 매장 A"));
+  assert.ok(pendingHtml.includes("주소 준비 중"));
+  assert.ok(!pendingHtml.includes("https://map.kakao.com/link/"));
+  assert.ok(!pendingHtml.includes("지도 위치가 확인되지 않은 매장은 주소로 검색할 수 있습니다."));
+  assert.ok(!html.includes('href="/stores"'));
 });
 
 test("search normalizes spaces and case across region, name and address, excluding CLOSED", () => {

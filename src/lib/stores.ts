@@ -32,10 +32,15 @@ type Coordinates = { latitude: number; longitude: number };
 type Failure = "not-found" | "authentication" | "quota" | "unavailable" | "invalid-response";
 type GeocodeResult = { coordinates: Coordinates; failure?: never } | { failure: Failure; coordinates?: never };
 type Batch = { fatal?: "authentication" | "quota" };
-type KakaoDocument = {
+type KakaoAddress = {
   x?: unknown;
   y?: unknown;
   address_name?: unknown;
+};
+type KakaoDocument = KakaoAddress & {
+  address_type?: unknown;
+  address?: KakaoAddress | null;
+  road_address?: KakaoAddress | null;
   road_address_name?: unknown;
 };
 type KakaoResult = { documents: KakaoDocument[]; failure?: never } | { failure: Failure; documents?: never };
@@ -85,8 +90,8 @@ export function parseStoresCsv(csvText: string): ParsedStores {
       continue;
     }
     const values = Object.fromEntries(headers.map((header, index) => [header, record[index].trim()]));
-    const required = [values.id, values.region, values.name, values.address, values.status];
-    if (required.some((value) => !value) || values.id.length > 100 ||
+    const required = [values.id, values.name, values.status];
+    if (required.some((value) => !value) || (values.address !== "" && values.region === "") || values.id.length > 100 ||
         values.region.length > 100 || values.name.length > 200 || values.address.length > 500 ||
         values.phone.length > 100 || !["OPEN", "CLOSED"].includes(values.status)) {
       warnings.push({ code: "INVALID_ROW", message: "필수값 또는 상태가 올바르지 않은 매장 행을 제외했습니다.", row });
@@ -133,11 +138,26 @@ export const getStoreDirectory = cache(readStoreDirectory);
 
 /** Preserve the displayed original, removing only details for a retry query. */
 export function cleanStoreAddress(address: string): string {
-  return address.trim()
+  const normalized = address.normalize("NFC").trim()
     .replace(/\s*[(（][^)）]*[)）]\s*/g, " ")
-    .replace(/[,\s]+(?:(?:지하\s*)?[A-Za-z]?\d+\s*층|\d+(?:-\d+)?\s*호|[A-Za-z0-9]+\s*동)(?:[,\s]+.*)?$/u, "")
     .replace(/[\s,.\u3000]+$/g, "")
     .replace(/\s+/g, " ").trim();
+  // Keep the building number separate from the road name, including its sub-number.
+  const road = normalized.match(/^(.+?(?:대로|로|길))\s*(\d+(?:-\d+)?)(?=$|[\s,])/u);
+  if (road) {
+    const detail = normalized.slice(road[0].length).replace(/^[,\s]+/u, "");
+    const isBuildingDetail = /^(?:상가(?:동|\s|$)|(?:제\s*)?[\p{L}\d-]+\s*동(?=[,\s]|$)|(?:지하\s*|지상\s*)?[A-Za-z]?\d+\s*층(?=[,\s]|$)|지층(?=[,\s]|$)|\d+(?:-\d+)?(?:\s*,\s*\d+(?:-\d+)?)*\s*호(?=[,\s]|$))/u;
+    if (!detail || isBuildingDetail.test(detail)) {
+      const roadName = road[1].replace(/(\S+)\s+(\d+(?:번)?길)$/u, (full, stem: string, suffix: string) =>
+        /(?:특별시|광역시|도|시|군|구|읍|면)$/u.test(stem) ? full : `${stem}${suffix}`);
+      return `${roadName} ${road[2]}`;
+    }
+    // An unrecognised suffix may be meaningful; do not silently discard it.
+    return normalized;
+  }
+  return normalized
+    .replace(/[,\s]+(?:(?:지하\s*)?[A-Za-z]?\d+\s*층|\d+(?:-\d+)?\s*호|[A-Za-z0-9]+\s*동)(?:[,\s]+.*)?$/u, "")
+    .trim();
 }
 
 function canonicalAddress(address: string): string {
@@ -150,10 +170,15 @@ function canonicalAddress(address: string): string {
   };
   const cleaned = cleanStoreAddress(address).normalize("NFC");
   const [province, ...rest] = cleaned.split(" ");
-  return [aliases[province] ?? province, ...rest].join(" ").toLowerCase();
+  let fullProvince = aliases[province] ?? province;
+  // These legacy labels occur in the source and the verified Kakao responses.
+  if (fullProvince === "광주광역시" || fullProvince === "전라남도") fullProvince = "전남광주통합특별시";
+  return [fullProvince, ...rest].join(" ").toLowerCase()
+    // Match the verified Bongdam hierarchy change without dropping arbitrary districts.
+    .replace(/^경기도 화성시 효행구 봉담읍 /u, "경기도 화성시 봉담읍 ");
 }
 
-function documentCoordinates(document: KakaoDocument): Coordinates | null {
+function documentCoordinates(document: KakaoAddress): Coordinates | null {
   if (typeof document.y !== "string" || typeof document.x !== "string") return null;
   const latitude = parseCoordinate(document.y.trim(), 90);
   const longitude = parseCoordinate(document.x.trim(), 180);
@@ -164,6 +189,35 @@ function keywordMatches(document: KakaoDocument, address: string): boolean {
   const expected = canonicalAddress(address);
   return [document.address_name, document.road_address_name].some((candidate) =>
     typeof candidate === "string" && canonicalAddress(candidate) === expected);
+}
+
+type CoordinateMatch = Coordinates | "invalid" | null;
+
+function matchCompleteAddress(document: KakaoDocument, address: string): CoordinateMatch {
+  // REGION and ROAD identify area/street centres, not a particular store address.
+  if (document.address_type !== "ROAD_ADDR" && document.address_type !== "REGION_ADDR") return null;
+  const expected = canonicalAddress(address);
+  let matched = false;
+  // A parcel result can also include the matching road address, with its own point.
+  for (const candidate of [document.road_address, document.address, document]) {
+    if (!candidate || typeof candidate.address_name !== "string" ||
+        canonicalAddress(candidate.address_name) !== expected) continue;
+    matched = true;
+    const coordinates = documentCoordinates(candidate);
+    if (coordinates) return coordinates;
+  }
+  return matched ? "invalid" : null;
+}
+
+function uniqueCoordinateMatch(matches: CoordinateMatch[]): GeocodeResult | null {
+  const coordinates = new Map<string, Coordinates>();
+  for (const match of matches) {
+    if (match && match !== "invalid") coordinates.set(`${match.latitude}:${match.longitude}`, match);
+  }
+  // Conflicting points for the same address require a verified CSV coordinate.
+  if (coordinates.size > 1) return { failure: "not-found" };
+  if (coordinates.size === 1) return { coordinates: coordinates.values().next().value! };
+  return matches.includes("invalid") ? { failure: "invalid-response" } : null;
 }
 
 const failureMessages: Record<Failure, string> = {
@@ -219,7 +273,7 @@ export function createStoreGeocoder(options: {
         });
         const data = await response.json().catch(() => null);
         if (!response.ok) {
-          const quota = response.status === 429 || data?.code === -10 ||
+          const quota = response.status === 429 || data?.code === -10 || data?.code === -11 ||
             ["RequestThrottled", "QuotaExceeded", "DailyQuotaExceeded"].includes(data?.errorType);
           const reason: Failure = quota ? "quota" :
             response.status === 401 || response.status === 403 ? "authentication" : "unavailable";
@@ -250,21 +304,16 @@ export function createStoreGeocoder(options: {
     for (const query of [...new Set([original, cleaned])].filter(Boolean)) {
       const response = await request(ADDRESS_ENDPOINT, query, apiKey, fingerprint, batch);
       if (response.failure) return { failure: response.failure };
-      if (response.documents.length) {
-        const coordinates = documentCoordinates(response.documents[0]);
-        return coordinates ? { coordinates } : { failure: "invalid-response" };
-      }
+      const matched = uniqueCoordinateMatch(response.documents.map((document) => matchCompleteAddress(document, query)));
+      if (matched) return matched;
     }
     if (!cleaned) return { failure: "not-found" };
     const response = await request(KEYWORD_ENDPOINT, cleaned, apiKey, fingerprint, batch);
     if (response.failure) return { failure: response.failure };
     // A similarly named place is insufficient: its actual address must match.
-    for (const document of response.documents) {
-      if (!keywordMatches(document, cleaned)) continue;
-      const coordinates = documentCoordinates(document);
-      if (coordinates) return { coordinates };
-    }
-    return { failure: "not-found" };
+    return uniqueCoordinateMatch(response.documents.map((document) =>
+      keywordMatches(document, cleaned) ? documentCoordinates(document) ?? "invalid" : null,
+    )) ?? { failure: "not-found" };
   }
 
   async function geocode(address: string, apiKey: string, batch: Batch): Promise<GeocodeResult> {
@@ -293,10 +342,12 @@ export function createStoreGeocoder(options: {
   return {
     async enrich(stores: Store[], apiKey?: string): Promise<{ stores: Store[]; warnings: StoresWarning[] }> {
       const openStores = stores.filter((store) => store.status === "OPEN");
-      const warnings: StoresWarning[] = [];
+      const warnings: StoresWarning[] = openStores.filter((store) => !store.address.trim()).map((store) => ({
+        code: "MISSING_ADDRESS", message: "매장 주소를 준비 중입니다.", storeId: store.id,
+      }));
       const restKey = apiKey?.trim();
       if (!restKey) {
-        if (openStores.some((store) => store.latitude === null)) warnings.push({
+        if (openStores.some((store) => store.address.trim() && store.latitude === null)) warnings.push({
           code: "GEOCODING_UNAVAILABLE", message: "일부 매장의 지도 좌표를 준비 중입니다. 목록에서 주소를 확인해주세요.",
         });
         return { stores: openStores, warnings };
@@ -304,6 +355,7 @@ export function createStoreGeocoder(options: {
       const batch: Batch = {};
       const enriched = await Promise.all(openStores.map(async (store) => {
         if (store.latitude !== null && store.longitude !== null) return store;
+        if (!store.address.trim()) return { ...store, coordinateStatus: "missing" as const };
         const result = await geocode(store.address, restKey, batch);
         if (result.coordinates) return { ...store, ...result.coordinates, coordinateStatus: "geocoded" as const };
         if (process.env.NODE_ENV !== "production") {

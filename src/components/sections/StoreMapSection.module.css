@@ -27,6 +27,7 @@
 .clearSearch { flex-shrink: 0; width: 44px; height: 44px; border: 0; background: transparent; color: var(--text-muted); font-size: 25px; cursor: pointer; }
 .resultsSummary { margin-bottom: 12px; color: var(--text-muted); font-size: 13px; }
 .resultsSummary strong { color: var(--accent-text); font-weight: 650; }
+.resultsHint { display: none; }
 .listPanel { min-height: 270px; max-height: 360px; overflow-y: auto; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
 .listPanel::-webkit-scrollbar { display: block; width: 3px; }
 .listPanel::-webkit-scrollbar-thumb { background: var(--gold-dark); }
@@ -55,19 +56,22 @@ a.phone:hover { color: var(--accent-text); }
 .retry { margin-top: 8px; min-height: 44px; padding-inline: 18px; font-size: 13px; }
 .locationNotice { margin-top: 12px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 .tabs, .backToList { display: none; }
-.mapPanel { position: relative; min-width: 0; min-height: 680px; overflow: hidden; border: 1px solid var(--border-gold); border-radius: 8px; background: var(--surface); color-scheme: light; }
+.mapPanel { position: relative; min-width: 0; min-height: 680px; overflow: hidden; border: 1px solid var(--border-gold); border-radius: 8px; background: var(--surface); color-scheme: light; scroll-margin-top: calc(var(--header-height) + 12px); }
 .mapCanvas { position: absolute; inset: 0; }
 .mapState { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; gap: 14px; color: var(--text-muted); background: var(--surface); font-size: 14px; text-align: center; }
 .mapState .mapStateTitle { margin-top: 4px; color: var(--ivory); font-size: 18px; }
 .mapNotice { position: absolute; z-index: 3; inset: 22px 22px auto; padding: 12px 16px; border: 1px solid var(--border-gold); border-radius: 6px; background: var(--surface); color: var(--text-primary); font-size: 13px; text-align: center; }
 .selectedCard { position: absolute; z-index: 5; bottom: 24px; left: 24px; right: 24px; max-width: 400px; padding: 16px 20px 20px; border: 1px solid var(--border-gold); border-radius: 6px; background: var(--surface); color: var(--text-primary); color-scheme: dark; }
 .cardTopline { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.cardIdentity { min-width: 0; }
+.cardIdentity > span { display: block; margin-bottom: 4px; }
 .closeCard { width: 44px; height: 44px; margin: -8px -10px -4px 0; background: transparent; border: 0; color: var(--text-muted); font-size: 25px; cursor: pointer; }
-.selectedCard h3 { margin-bottom: 6px; color: var(--ivory); font-size: 22px; word-break: normal; overflow-wrap: anywhere; }
+.selectedCard h3 { margin: 0; color: var(--ivory); font-size: 22px; word-break: normal; overflow-wrap: anywhere; }
+.selectedCard > .address { margin-top: 8px; }
 .cardActions { margin-top: 16px; }
 .cardDirections { min-height: 44px; padding-inline: 17px; gap: 16px; margin-left: auto; font-size: 14px; }
 .cardLocationNote { margin-top: 6px; color: var(--accent-text); font-size: 12px; }
-.pin { position: relative; display: flex; align-items: center; justify-content: center; width: 64px; height: 44px; padding: 5px; border: 2px solid var(--gold); border-radius: 6px; background: var(--deep-brown); cursor: pointer; box-shadow: 0 2px 4px rgb(17 17 15 / 20%); }
+.pin { position: relative; display: flex; align-items: center; justify-content: center; width: 64px; height: 44px; padding: 5px; border: 2px solid var(--gold); border-radius: 6px; background: var(--deep-brown); cursor: pointer; transform: translateY(-20%); box-shadow: 0 2px 4px rgb(17 17 15 / 20%); }
 .pin::after { content: ""; position: absolute; bottom: -7px; left: calc(50% - 6px); width: 10px; height: 10px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); background: var(--deep-brown); transform: rotate(45deg); }
 .pin img { display: block; width: 48px; height: 20px; object-fit: contain; }
 .pinSelected { border-color: var(--gold-light); background: var(--main-black); outline: 2px solid var(--ivory); outline-offset: 3px; }
@@ -83,30 +87,47 @@ a.phone:hover { color: var(--accent-text); }
 
 @media (max-width: 899px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .heading { margin-bottom: 28px; }
-  .title { font-size: clamp(30px, 4.2vw, 38px); }
-  .introduction { margin-top: 14px; }
+  .heading { margin-bottom: 24px; }
+  .eyebrow { margin-bottom: 12px; }
+  .title { font-size: clamp(30px, 4.2vw, 38px); line-height: 1.35; }
+  .introduction { margin-top: 12px; font-size: 14px; line-height: 1.75; }
   .desktopBreak { display: none; }
-  .search { margin-bottom: 20px; }
-  .tabs { display: flex; margin-bottom: 17px; border-bottom: 1px solid var(--border-gold); }
-  .tabs button { flex: 1; min-height: 48px; padding: 12px 16px; border: 0; border-bottom: 2px solid transparent; background: transparent; font: inherit; color: var(--text-muted); font-size: 14px; cursor: pointer; }
+  .search { margin-bottom: 18px; }
+  .searchField input { font-size: 16px; }
+  .tabs { display: flex; margin-bottom: 16px; overflow: hidden; border: 1px solid var(--border-gold); border-radius: 6px; background: var(--surface); }
+  .tabs, .tabs button { scroll-margin-top: calc(var(--header-height) + 12px); }
+  .tabs button { flex: 1; min-height: 48px; padding: 12px 16px; border: 0; border-bottom: 2px solid transparent; background: transparent; font: inherit; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .tabs button + button { border-left: 1px solid var(--border-subtle); }
   .tabs button[aria-selected="true"] { border-bottom-color: var(--gold); color: var(--accent-text); background: var(--accent-tint); }
-  .listPanel { min-height: 340px; max-height: 440px; }
+  .listPanel { min-height: 280px; max-height: min(58svh, 440px); overscroll-behavior-y: contain; scroll-padding-block: 8px; }
   .mobileHidden { display: none; }
-  .resultsSummary { margin-bottom: 12px; }
+  .resultsSummary { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; margin-bottom: 12px; }
+  .resultsHint { display: inline; font-size: 11px; }
   .locationNotice { margin-top: 10px; margin-bottom: 12px; }
-  .mapPanel { min-height: 480px; height: min(70svh, 620px); margin-top: 3px; }
-  .backToList { position: absolute; z-index: 6; top: 16px; left: 16px; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 15px; background: var(--surface); border: 1px solid var(--border-gold); border-radius: 6px; color: var(--text-primary); font: inherit; font-size: 13px; cursor: pointer; }
-  .selectedCard { bottom: 16px; left: 16px; right: 16px; }
-  .mapNotice { top: 76px; inset-inline: 16px; }
+  .mapPanel { min-height: 360px; height: clamp(360px, 59svh, 560px); margin-top: 3px; }
+  .backToList { position: absolute; z-index: 6; top: 12px; left: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 13px; background: var(--surface); border: 1px solid var(--border-gold); border-radius: 6px; color: var(--text-primary); font: inherit; font-size: 13px; cursor: pointer; }
+  .selectedCard { bottom: 12px; left: 12px; right: 12px; max-width: none; max-height: 56%; overflow-y: auto; padding: 12px 14px 14px; overscroll-behavior-y: contain; }
+  .cardTopline { min-height: 40px; align-items: flex-start; }
+  .cardIdentity > span { font-size: 10px; line-height: 1.4; }
+  .closeCard { flex-shrink: 0; margin: -7px -9px -3px 0; }
+  .selectedCard h3 { font-size: 19px; line-height: 1.35; }
+  .selectedCard > .address { margin-top: 7px; font-size: 12px; line-height: 1.55; }
+  .cardActions { margin-top: 8px; }
+  .cardDirections { min-height: 44px; padding: 10px 14px; gap: 12px; font-size: 13px; }
+  .mapNotice { top: 68px; inset-inline: 12px; }
+  .pin { width: 48px; height: 44px; padding: 4px; }
+  .pin img { width: 36px; height: 18px; }
 }
 
 @media (max-width: 499px) {
-  .storeItem { padding-inline: 12px; }
-  .selectedCard { padding: 14px 16px 16px; }
-  .selectedCard h3 { font-size: 20px; }
-  .mapPanel { min-height: 460px; }
+  .storeItem { padding: 15px 12px; }
+  .storeSelect { font-size: 19px; }
+  .address { font-size: 13px; line-height: 1.65; }
   .mapState { padding: 28px 20px; }
+}
+
+@media (max-width: 899px) and (max-height: 599px) {
+  .mapPanel { min-height: 220px; height: calc(100svh - var(--header-height) - 112px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

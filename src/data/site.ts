@@ -28,6 +28,7 @@ export const navigation = [
   { label: '메뉴', href: '#featured-menu' },
   { label: '운영 경쟁력', href: '#cost-ratio' },
   { label: '창업 안내', href: '#territory' },
+  { label: '매장 안내', href: '#stores' },
 ];
 
 // Brand-supplied sample photography. Originals are kept in assets/food/originals.

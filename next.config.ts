@@ -10,15 +10,14 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/stores": ["./data/stores.csv"],
     "/": ["./data/stores.csv"],
-    "/stores": ["./data/stores.csv"],
-    "/sitemap.xml": ["./data/stores.csv"],
   },
   async redirects() {
+    const storeRedirect = { source: "/stores", destination: "/#stores", permanent: true };
     const host = siteUrl.hostname;
-    if (siteUrl.protocol !== "https:" || host === "localhost" || siteUrl.port) return [];
+    if (siteUrl.protocol !== "https:" || host === "localhost" || siteUrl.port) return [storeRedirect];
     const alternateHost = host.startsWith("www.") ? host.slice(4) : `www.${host}`;
     return [{ source: "/:path*", has: [{ type: "host" as const, value: alternateHost.replace(/\./g, "\\.") }],
-      destination: `${origin}/:path*`, permanent: true }];
+      destination: `${origin}/:path*`, permanent: true }, storeRedirect];
   },
   async headers() {
     return [{ source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];

@@ -69,18 +69,12 @@ test('verification tokens are optional and emitted under the correct names', () 
   });
 });
 
-test('sitemap contains only indexable, ready canonical pages; no generated lastmod', async () => {
-  let directory = { stores: [], error: false };
+test('sitemap contains the indexable homepage only; store section has no separate page', async () => {
   const dependencies = {
     '@/lib/seo': load('src/lib/seo.ts', publicEnv),
-    '@/lib/stores': { getStoreDirectory: async () => directory },
   };
   const { default: sitemap } = load('src/app/sitemap.ts', publicEnv, dependencies);
   assert.deepEqual(plain(await sitemap()), [{ url: 'https://www.ttukson.com/' }]);
-  directory = { stores: [{ id: 'fixture' }], error: false };
-  assert.deepEqual(plain(await sitemap()), [{ url: 'https://www.ttukson.com/' }, { url: 'https://www.ttukson.com/stores' }]);
-  directory.error = true;
-  assert.equal((await sitemap()).length, 1);
   dependencies['@/lib/seo'] = seo;
   const draftSitemap = load('src/app/sitemap.ts', {}, dependencies).default;
   assert.deepEqual(plain(await draftSitemap()), []);
@@ -97,6 +91,8 @@ test('alternate host redirect is permanent and APIs are excluded from indexing',
   assert.equal(redirect.permanent, true);
   assert.equal(new RegExp(`^${redirect.has[0].value}$`).test('ttukson.com'), true);
   assert.equal(new RegExp(`^${redirect.has[0].value}$`).test('ttuksonXcom'), false);
+  const storeRedirect = (await config.redirects()).find((entry) => entry.source === '/stores');
+  assert.deepEqual(plain(storeRedirect), { source: '/stores', destination: '/#stores', permanent: true });
   const [header] = await config.headers();
   assert.equal(header.source, '/api/:path*');
   assert.deepEqual(plain(header.headers), [{ key: 'X-Robots-Tag', value: 'noindex' }]);

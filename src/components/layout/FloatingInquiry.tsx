@@ -50,6 +50,7 @@ export function FloatingInquiry() {
   const [hasPassedHero, setHasPassedHero] = useState(false);
   const [nearContact, setNearContact] = useState(false);
   const [nearFooter, setNearFooter] = useState(false);
+  const [nearStores, setNearStores] = useState(false);
   const [hasUserCollapsed, setHasUserCollapsed] = useState(false);
   const [hasUserOpened, setHasUserOpened] = useState(false);
   const [formData, setFormData] = useState({ name: "", phone: "", region: "" });
@@ -60,8 +61,8 @@ export function FloatingInquiry() {
   const restoreToggleFocus = useRef(false);
   const focusPanel = useRef(false);
   const shouldShow = hasPassedHero && !nearContact && !nearFooter;
-  // Give the food space on mobile while preserving an explicitly opened form.
-  const isExpanded = !isMobile || (!hasUserCollapsed && (!isMenuOrbitActive || hasUserOpened));
+  // Keep food and store browsing visible while preserving an explicitly opened form.
+  const isExpanded = !isMobile || (!hasUserCollapsed && ((!isMenuOrbitActive && !nearStores) || hasUserOpened));
 
   useEffect(() => {
     const hero = document.getElementById("hero");
@@ -93,14 +94,17 @@ export function FloatingInquiry() {
   useEffect(() => {
     const contact = document.getElementById("inquiry");
     const footer = document.getElementById("footer");
+    const stores = document.getElementById("stores");
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === contact) setNearContact(entry.isIntersecting);
         if (entry.target === footer) setNearFooter(entry.isIntersecting);
+        if (entry.target === stores) setNearStores(entry.isIntersecting);
       }
     }, { threshold: 0, rootMargin: "0px 0px -96px 0px" });
     if (contact) observer.observe(contact);
     if (footer) observer.observe(footer);
+    if (stores) observer.observe(stores);
     return () => observer.disconnect();
   }, []);
 
