@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandNoticePopup } from "@/components/ui/BrandNoticePopup";
+import type { StoreNoticeGroup } from "@/components/ui/StoreOpeningNotice";
 import styles from "./VideoIntro.module.css";
 
 const VIDEO_SOURCES = {
@@ -41,23 +42,36 @@ function shouldSkipIntro() {
 }
 
 // Keep the server-rendered homepage in place; remove only the finished overlay.
-export function VideoIntro() {
+export function VideoIntro({ storeNoticeGroups = [] }: { storeNoticeGroups?: StoreNoticeGroup[] }) {
   const [state, setState] = useState<"pending" | "playing" | "finished" | "skipped">("pending");
+  const [showNotices, setShowNotices] = useState(false);
   const finish = useCallback(() => setState("finished"), []);
   const skip = useCallback(() => setState("skipped"), []);
 
   useEffect(() => {
+    const dismissDelayedNotices = () => setShowNotices(false);
+    window.addEventListener("hashchange", dismissDelayedNotices);
     // SSR and hydration both expose the homepage before browser-only policy checks.
     const frame = requestAnimationFrame(() => {
+      const navigation = window.performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      // Keep direct section links and history restoration focused on their destination.
+      setShowNotices(!window.location.hash && navigation?.type !== "back_forward");
       setState(shouldSkipIntro() ? "skipped" : "playing");
     });
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", dismissDelayedNotices);
+    };
   }, []);
 
   return (
     <>
-      {state === "finished" ? (
-        <BrandNoticePopup delayMs={POPUP_DELAY_MS} />
+      {(state === "finished" || state === "skipped") && showNotices ? (
+        <BrandNoticePopup
+          delayMs={POPUP_DELAY_MS}
+          storeGroups={storeNoticeGroups}
+          includeBrandNotices={state === "finished"}
+        />
       ) : state === "playing" ? (
         <VideoIntroPlayer onComplete={finish} onSkip={skip} />
       ) : null}

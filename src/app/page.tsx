@@ -25,10 +25,15 @@ import { SuccessRoadmapSection } from "@/components/sections/SuccessRoadmapSecti
 import { VideoIntro } from "@/components/intro/VideoIntro";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { createPageMetadata, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
+import { getStoreDirectory } from "@/lib/stores";
+import { groupStoreNotices } from "@/lib/store-notice";
 
 export const metadata = createPageMetadata({ path: "/", title: SITE_TITLE, description: SITE_DESCRIPTION });
 
-export default function Home() {
+export default async function Home() {
+  const directory = await getStoreDirectory();
+  const storeNoticeGroups = groupStoreNotices(directory.stores);
+
   return (
     <div id="top">
       <StructuredData title={SITE_TITLE} description={SITE_DESCRIPTION} />
@@ -68,7 +73,7 @@ export default function Home() {
       <Footer />
       <FloatingInquiry />
       {/* <BrandIntro /> */}
-      <VideoIntro />
+      <VideoIntro storeNoticeGroups={storeNoticeGroups} />
     </div>
   );
 }

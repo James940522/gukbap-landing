@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { StoreOpeningNotice, type StoreNoticeGroup } from "./StoreOpeningNotice";
 import styles from "./BrandNoticePopup.module.css";
 
-const notices = [
+const brandNotices = [
   {
+    kind: "poster" as const,
     id: "founder",
     storageKey: "ddukson-founder-notice-hidden-until",
     image: "/images/popup/founder-message-v2.png",
@@ -24,6 +26,7 @@ const notices = [
     ],
   },
   {
+    kind: "poster" as const,
     id: "strength",
     storageKey: "ddukson-brand-strength-notice-hidden-until",
     image: "/images/popup/brand-strength-v3.png",
@@ -38,9 +41,27 @@ const notices = [
     ],
   },
 ];
+const emptyStoreGroups: StoreNoticeGroup[] = [];
 
-// Mounted after the fullscreen intro has unmounted; wait before opening the modal.
-export function BrandNoticePopup({ delayMs = 0 }: { delayMs?: number }) {
+// One native dialog coordinates all notices after the fullscreen intro has unmounted.
+export function BrandNoticePopup({
+  delayMs = 0,
+  storeGroups = emptyStoreGroups,
+  includeBrandNotices = true,
+}: {
+  delayMs?: number;
+  storeGroups?: StoreNoticeGroup[];
+  includeBrandNotices?: boolean;
+}) {
+  const notices = useMemo(() => [
+    ...(storeGroups.length ? [{
+      kind: "stores" as const,
+      id: "store-openings",
+      storageKey: "ddukson-store-openings-notice-hidden-until",
+      title: "가맹점 리스트",
+    }] : []),
+    ...(includeBrandNotices ? brandNotices : []),
+  ], [storeGroups, includeBrandNotices]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [hideToday, setHideToday] = useState<Record<string, boolean>>({});
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
@@ -48,6 +69,8 @@ export function BrandNoticePopup({ delayMs = 0 }: { delayMs?: number }) {
   const reducedMotion = useReducedMotion();
   const remaining = notices.filter((notice) => !dismissedIds.includes(notice.id));
   const firstId = remaining[0]?.id;
+  // Prioritize the directory; keep the existing two brand posters together afterward.
+  const visibleNotices = remaining[0]?.kind === "stores" ? remaining.slice(0, 1) : remaining;
   // Open before lazy images load; a closed dialog would prevent their download.
   const canOpen = delayElapsed && remaining.length > 0;
 
@@ -66,7 +89,7 @@ export function BrandNoticePopup({ delayMs = 0 }: { delayMs?: number }) {
       setDelayElapsed(true);
     }, delayMs);
     return () => clearTimeout(timeout);
-  }, [delayMs]);
+  }, [delayMs, notices]);
 
   useEffect(() => {
     if (!canOpen) return;
@@ -113,8 +136,8 @@ export function BrandNoticePopup({ delayMs = 0 }: { delayMs?: number }) {
   return (
     <motion.dialog
       ref={dialogRef}
-      className={styles.dialog}
-      aria-label="뚝손국밥 브랜드 안내"
+      className={`${styles.dialog} ${visibleNotices[0]?.kind === "stores" ? styles.storeDialog : ""}`}
+      aria-label={visibleNotices[0]?.kind === "stores" ? "가맹점 리스트" : "뚝손국밥 브랜드 안내"}
       initial={{ opacity: 0, y: reducedMotion ? 0 : 12 }}
       animate={canOpen ? { opacity: 1, y: 0 } : { opacity: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.4, ease: [0.22, 0.61, 0.36, 1] }}
@@ -134,25 +157,47 @@ export function BrandNoticePopup({ delayMs = 0 }: { delayMs?: number }) {
       }}
     >
       <div className={styles.notices}>
-        {delayElapsed && remaining.map((notice) => (
-          <section key={notice.id} className={styles.content}
+        {delayElapsed && visibleNotices.map((notice) => (
+          <section key={notice.id} className={`${styles.content} ${notice.kind === "stores" ? styles.storeContent : ""}`}
             data-notice-id={notice.id} aria-label={notice.title}>
-            <figure className={styles.poster}>
-              <Image
-                src={notice.image}
-                alt={notice.alt}
-                width={notice.width}
-                height={notice.height}
-                className={styles.image}
-                sizes="(max-width: 431px) calc(100vw - 32px), (max-width: 767px) 400px, (max-width: 1075px) calc((100vw - 116px) / 2), 480px"
-                quality={90}
-                onError={() => setDismissedIds((ids) => [...new Set([...ids, notice.id])])}
-              />
-              <figcaption className="sr-only">
-                {notice.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </figcaption>
-            </figure>
-            <div className={styles.controls}>
+            {notice.kind === "stores" ? (
+              <div className={styles.poster}>
+                <StoreOpeningNotice
+                  groups={storeGroups}
+                  description="지역별 뚝손국밥 가맹점을 한눈에 확인하세요."
+                />
+              </div>
+            ) : (
+              <figure className={styles.poster}>
+                <Image
+                  src={notice.image}
+                  alt={notice.alt}
+                  width={notice.width}
+                  height={notice.height}
+                  className={styles.image}
+                  sizes="(max-width: 431px) calc(100vw - 32px), (max-width: 767px) 400px, (max-width: 1075px) calc((100vw - 116px) / 2), 480px"
+                  quality={90}
+                  onError={() => setDismissedIds((ids) => [...new Set([...ids, notice.id])])}
+                />
+                <figcaption className="sr-only">
+                  {notice.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </figcaption>
+              </figure>
+            )}
+            <div className={`${styles.controls} ${notice.kind === "stores" ? styles.storeControls : ""}`}>
+              {notice.kind === "stores" && (
+                <button type="button" className={styles.storeMapLink} onClick={() => {
+                  // A map request closes the whole notice queue before leaving the modal.
+                  closePopup(notice.id);
+                  setDismissedIds(notices.map((item) => item.id));
+                  requestAnimationFrame(() => { window.location.hash = "stores"; });
+                }}>
+                  가까운 매장 지도에서 보기
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              )}
               <label className={styles.hideToday}>
                 <input
                   type="checkbox"
