@@ -291,43 +291,41 @@
 
 @media (max-width: 767px) {
   .header {
-    min-height: 224px;
-    padding: 22px 24px;
+    min-height: 154px;
+    padding: 18px 24px;
   }
 
   .logo {
-    width: 104px;
+    width: 80px;
   }
 
   .heroCopy {
     max-width: 200px;
-    margin-top: 16px;
+    margin-top: 10px;
   }
 
   .title {
-    font-size: 32px;
+    font-size: 26px;
   }
 
   .tagline {
-    max-width: 170px;
-    margin-top: 12px;
-    font-size: 12px;
+    display: none;
   }
 
   .bowl {
-    right: -36px;
-    bottom: -22px;
-    width: 220px;
+    right: -30px;
+    bottom: -20px;
+    width: 164px;
   }
 
   .orbit {
-    right: -43px;
-    bottom: -30px;
-    width: 238px;
+    right: -40px;
+    bottom: -31px;
+    width: 186px;
   }
 
   .summary {
-    min-height: 56px;
+    min-height: 48px;
     padding-inline: 24px;
   }
 
@@ -337,7 +335,7 @@
   }
 
   .summaryTotal strong {
-    font-size: 28px;
+    font-size: 26px;
   }
 
   .directory {
@@ -376,27 +374,22 @@
 
 @media (max-width: 359px) {
   .header {
-    min-height: 212px;
+    min-height: 148px;
     padding-inline: 20px;
   }
 
   .title {
-    font-size: 29px;
-  }
-
-  .tagline {
-    max-width: 135px;
-    font-size: 11px;
+    font-size: 24px;
   }
 
   .bowl {
-    right: -48px;
-    width: 200px;
+    right: -40px;
+    width: 148px;
   }
 
   .orbit {
-    right: -55px;
-    width: 216px;
+    right: -50px;
+    width: 170px;
   }
 
   .summary,

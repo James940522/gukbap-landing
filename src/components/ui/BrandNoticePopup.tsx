@@ -58,7 +58,7 @@ export function BrandNoticePopup({
       kind: "stores" as const,
       id: "store-openings",
       storageKey: "ddukson-store-openings-notice-hidden-until",
-      title: "가맹점 리스트",
+      title: "전국 가맹점 현황",
     }] : []),
     ...(includeBrandNotices ? brandNotices : []),
   ], [storeGroups, includeBrandNotices]);
@@ -137,7 +137,7 @@ export function BrandNoticePopup({
     <motion.dialog
       ref={dialogRef}
       className={`${styles.dialog} ${visibleNotices[0]?.kind === "stores" ? styles.storeDialog : ""}`}
-      aria-label={visibleNotices[0]?.kind === "stores" ? "가맹점 리스트" : "뚝손국밥 브랜드 안내"}
+      aria-label={visibleNotices[0]?.kind === "stores" ? "전국 가맹점 현황" : "뚝손국밥 브랜드 안내"}
       initial={{ opacity: 0, y: reducedMotion ? 0 : 12 }}
       animate={canOpen ? { opacity: 1, y: 0 } : { opacity: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.4, ease: [0.22, 0.61, 0.36, 1] }}

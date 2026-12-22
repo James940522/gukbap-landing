@@ -25,7 +25,7 @@ export function StoreOpeningNotice({
             alt=""
             width={360}
             height={360}
-            sizes="(max-width: 767px) 220px, 340px"
+            sizes="(max-width: 359px) 148px, (max-width: 767px) 164px, 340px"
             className={styles.bowl}
           />
         </div>
@@ -38,7 +38,7 @@ export function StoreOpeningNotice({
           className={styles.logo}
         />
         <div className={styles.heroCopy}>
-          <h2 id="store-opening-notice-title" className={styles.title}>가맹점 <span>리스트</span></h2>
+          <h2 id="store-opening-notice-title" className={styles.title}>전국 가맹점 <span>현황</span></h2>
           <p className={styles.tagline}>한 그릇을 제대로.</p>
         </div>
       </header>
