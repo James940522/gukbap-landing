@@ -29,22 +29,30 @@
 .resultsSummary { margin-bottom: 12px; color: var(--text-muted); font-size: 13px; }
 .resultsSummary strong { color: var(--accent-text); font-weight: 650; }
 .resultsHint { display: none; }
-.listPanel { min-height: 270px; max-height: 360px; overflow-y: auto; border-top: 2px solid var(--store-border); border-bottom: 2px solid var(--store-border); scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
-.listPanel::-webkit-scrollbar { display: block; width: 3px; }
-.listPanel::-webkit-scrollbar-thumb { background: var(--gold-dark); }
-.storeList { margin: 0; padding: 0; list-style: none; }
-.storeItem { padding: 18px 16px; border-bottom: 1px solid var(--store-rule); border-left: 3px solid transparent; transition: background-color 0.2s, border-color 0.2s; }
-.storeItem:last-child { border-bottom: 0; }
-.storeSelected { background: var(--accent-tint); border-left-color: var(--gold-light); }
-.storeTopline { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--accent-text); font-size: 12px; }
+.listPanel { min-height: 270px; padding: 3px; overflow: visible; scroll-margin-top: calc(var(--header-height) + 16px); }
+.storeList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.storeItem { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 14px 18px; padding: 18px; border: 3px solid var(--store-border); border-radius: 6px; background: var(--surface); transition: background-color 0.2s, border-color 0.2s; }
+.storeItem:hover { border-color: var(--gold-light); }
+.storeSelected, .storeItem:focus-within { background: var(--accent-tint); border-color: var(--ivory); }
+.storeBrand { display: grid; place-items: center; width: 96px; height: 80px; border: 1px solid var(--store-rule); border-radius: 4px; background: var(--deep-brown); }
+.storeBrand img { display: block; width: 80px; height: auto; }
+.storeDetails { min-width: 0; }
+.storeTopline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; color: var(--accent-text); font-size: 12px; }
 .coordinateNote { color: var(--text-muted); font-size: 11px; }
-.storeSelect { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 44px; padding: 3px 0; background: transparent; color: var(--ivory); border: 0; font: inherit; font-size: 20px; font-weight: 650; text-align: left; cursor: pointer; }
+.storeSelect { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 3px 0; background: transparent; color: var(--ivory); border: 0; font: inherit; font-size: 20px; font-weight: 650; text-align: left; cursor: pointer; }
 .storeSelect svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent-text); transition: transform 0.2s; }
 .storeName { min-width: 0; word-break: normal; overflow-wrap: anywhere; }
 .storeSelect:hover svg { transform: translateX(3px); }
 .address { color: var(--text-muted); font-size: 14px; line-height: 1.7; word-break: normal; overflow-wrap: anywhere; }
 .storeActions, .cardActions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: 16px; }
-.storeActions { margin-top: 6px; }
+.storeAddress { grid-column: 1 / -1; }
+.storeActions { grid-column: 1 / -1; margin-top: 0; padding-top: 6px; border-top: 1px solid var(--store-rule); }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.pagination button { min-width: 64px; min-height: 44px; padding: 8px 14px; border: 2px solid var(--store-border); border-radius: 4px; background: var(--surface); color: var(--ivory); font-size: 13px; }
+.pagination button:hover:not(:disabled) { border-color: var(--gold-light); background: var(--accent-tint); }
+.pagination button:disabled { opacity: 0.4; }
+.pagination > span { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pagination strong { color: var(--ivory); font-weight: 650; }
 .phone { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; color: var(--text-primary); font-size: 13px; overflow-wrap: anywhere; }
 a.phone:hover { color: var(--accent-text); }
 .directions { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-left: auto; color: var(--accent-text); font-size: 13px; font-weight: 650; }
@@ -57,7 +65,7 @@ a.phone:hover { color: var(--accent-text); }
 .retry { margin-top: 8px; min-height: 44px; padding-inline: 18px; font-size: 13px; }
 .locationNotice { margin-top: 12px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 .tabs, .backToList { display: none; }
-.mapPanel { position: relative; min-width: 0; min-height: 680px; overflow: hidden; border: 3px solid var(--store-border); border-radius: 8px; background: var(--surface); color-scheme: light; scroll-margin-top: calc(var(--header-height) + 12px); }
+.mapPanel { position: sticky; top: calc(var(--header-height) + 16px); align-self: start; min-width: 0; height: min(780px, calc(100svh - var(--header-height) - 132px)); min-height: min(540px, calc(100svh - var(--header-height) - 132px)); overflow: hidden; border: 3px solid var(--store-border); border-radius: 8px; background: var(--surface); color-scheme: light; scroll-margin-top: calc(var(--header-height) + 12px); }
 .mapCanvas { position: absolute; inset: 0; }
 .mapState { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; gap: 14px; color: var(--text-muted); background: var(--surface); font-size: 14px; text-align: center; }
 .mapState .mapStateTitle { margin-top: 4px; color: var(--ivory); font-size: 18px; }
@@ -83,7 +91,7 @@ a.phone:hover { color: var(--accent-text); }
 @media (max-width: 1099px) and (min-width: 900px) {
   .layout { grid-template-columns: minmax(285px, 0.9fr) minmax(0, 1.2fr); gap: 28px; }
   .title { font-size: 30px; }
-  .mapPanel { min-height: 660px; }
+  .mapPanel { min-height: min(500px, calc(100svh - var(--header-height) - 132px)); }
 }
 
 @media (max-width: 899px) {
@@ -99,12 +107,12 @@ a.phone:hover { color: var(--accent-text); }
   .tabs button { flex: 1; min-height: 48px; padding: 12px 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; }
   .tabs button + button { border-left: 1px solid var(--store-rule); }
   .tabs button[aria-selected="true"] { border-bottom-color: var(--gold-light); color: var(--accent-text); background: var(--accent-tint); }
-  .listPanel { min-height: 280px; max-height: min(58svh, 440px); overscroll-behavior-y: contain; scroll-padding-block: 8px; }
+  .listPanel { min-height: 280px; }
   .mobileHidden { display: none; }
   .resultsSummary { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; margin-bottom: 12px; }
   .resultsHint { display: inline; font-size: 11px; }
   .locationNotice { margin-top: 10px; margin-bottom: 12px; }
-  .mapPanel { min-height: 360px; height: clamp(360px, 59svh, 560px); margin-top: 3px; }
+  .mapPanel { position: relative; top: auto; min-height: 360px; height: clamp(360px, 59svh, 560px); margin-top: 3px; }
   .backToList { position: absolute; z-index: 6; top: 12px; left: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 13px; background: var(--surface); border: 2px solid var(--store-border); border-radius: 6px; color: var(--text-primary); font: inherit; font-size: 13px; cursor: pointer; }
   .selectedCard { bottom: 12px; left: 12px; right: 12px; max-width: none; max-height: 56%; overflow-y: auto; padding: 12px 14px 14px; overscroll-behavior-y: contain; }
   .cardTopline { min-height: 40px; align-items: flex-start; }
@@ -121,8 +129,10 @@ a.phone:hover { color: var(--accent-text); }
 }
 
 @media (max-width: 499px) {
-  .storeItem { padding: 15px 12px; }
-  .storeSelect { font-size: 19px; }
+  .storeItem { grid-template-columns: 80px minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .storeBrand { width: 80px; height: 72px; }
+  .storeBrand img { width: 64px; }
+  .storeSelect { font-size: 18px; }
   .address { font-size: 13px; line-height: 1.65; }
   .mapState { padding: 28px 20px; }
 }

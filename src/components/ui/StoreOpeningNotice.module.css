@@ -1,5 +1,4 @@
 .notice {
-  --notice-rule: color-mix(in srgb, var(--gold) 32%, var(--ivory));
   background: var(--ivory);
   color: var(--text-dark);
   text-align: left;
@@ -113,13 +112,6 @@
   white-space: nowrap;
 }
 
-.summaryRegions svg {
-  width: 19px;
-  height: 23px;
-  margin-right: 7px;
-  color: var(--gold-light);
-}
-
 .summaryRegions strong {
   font-weight: 700;
 }
@@ -138,6 +130,8 @@
   position: relative;
   isolation: isolate;
   padding: 26px 32px 0;
+  background: var(--deep-brown);
+  color: var(--text-light);
 }
 
 .directory::before {
@@ -145,7 +139,7 @@
   inset: 0;
   z-index: -1;
   background: url("/asset/bg/hanji-texture.svg") center / 500px;
-  opacity: 0.18;
+  opacity: 0.04;
   pointer-events: none;
   content: "";
 }
@@ -160,7 +154,7 @@
 }
 
 .directoryHeading h3 {
-  color: var(--text-dark);
+  color: var(--ivory);
   font-size: 17px;
   font-weight: 750;
   letter-spacing: -0.035em;
@@ -168,7 +162,7 @@
 
 .description {
   margin-top: 5px;
-  color: var(--text-on-paper-secondary);
+  color: var(--text-light);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -178,112 +172,117 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-  color: var(--text-on-paper-muted);
+  color: var(--text-light);
   font-size: 11px;
 }
 
 .scrollHint > span {
-  color: var(--gold-dark);
+  color: var(--gold-light);
   font-size: 18px;
 }
 
-.groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 28px;
-  margin: 0;
-}
-
-.regionRow {
-  min-width: 0;
-  padding-block: 18px;
-  border-bottom: 1px solid var(--notice-rule);
-}
-
-.regionRow:first-child {
-  grid-column: 1 / -1;
-}
-
-.region {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 11px;
-}
-
-.regionName {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 29px;
-  padding: 3px 10px 3px 8px;
-  border-radius: 3px;
-  background: var(--deep-brown);
-  color: var(--ivory);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.regionName svg {
-  width: 12px;
-  height: 15px;
-  color: var(--gold-light);
-}
-
-.regionCount {
-  color: var(--text-on-paper-muted);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.regionStores {
-  min-width: 0;
-  margin: 0;
-}
-
 .stores {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 13px;
-  row-gap: 3px;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .store {
-  display: inline-flex;
-  align-items: baseline;
-  column-gap: 6px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 104px;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--gold) 70%, var(--ivory));
+  border-bottom: 4px solid var(--gold);
+  border-radius: 4px;
+  background: var(--ivory);
   color: var(--text-dark);
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 1.9;
-  overflow-wrap: anywhere;
 }
 
-.store::before {
-  flex: 0 0 auto;
-  align-self: center;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--gold-dark);
+.storeBody {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 10px;
+}
+
+.storeBody::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/asset/bg/hanji-texture.svg") center / 360px;
+  opacity: 0.05;
+  pointer-events: none;
   content: "";
 }
 
-.storeNote {
-  color: var(--text-on-paper-muted);
+.storeSignature {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  height: 30px;
+  padding: 4px 8px;
+  border-top: 1px solid var(--gold);
+  background: var(--deep-brown);
+}
+
+.storeSignature img {
+  display: block;
+  width: 54px;
+  max-width: 100%;
+  height: auto;
+}
+
+.storeMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.storeRegion {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--gold-dark);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.storeNumber {
+  flex-shrink: 0;
+  color: var(--text-on-paper-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.storeName {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-dark);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .closingLine {
   padding-block: 22px;
-  color: var(--text-on-paper-muted);
+  color: var(--text-light);
   font-size: 12px;
   line-height: 1.9;
   text-align: center;
@@ -344,16 +343,22 @@
 }
 
 @media (max-width: 599px) {
-  .groups {
-    grid-template-columns: minmax(0, 1fr);
+  .stores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
   }
 
-  .regionRow:first-child {
-    grid-column: auto;
+  .storeBody {
+    padding: 10px 8px;
   }
 
-  .regionRow {
-    padding-block: 16px;
+  .storeName {
+    font-size: 14px;
+  }
+
+  .storeNumber {
+    font-size: 9px;
   }
 
   .directoryHeading {
@@ -395,10 +400,6 @@
   .summary,
   .directory {
     padding-inline: 20px;
-  }
-
-  .summaryRegions svg {
-    margin-right: 2px;
   }
 
   .summaryTotal strong {

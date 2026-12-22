@@ -13,7 +13,8 @@ export function StoreOpeningNotice({
   groups: StoreNoticeGroup[];
   description: string;
 }) {
-  const storeCount = groups.reduce((total, group) => total + group.stores.length, 0);
+  const stores = groups.flatMap((group) => group.stores.map((store) => ({ ...store, region: group.region })))
+    .sort((a, b) => a.id.localeCompare(b.id, "ko", { numeric: true }));
 
   return (
     <div className={styles.notice}>
@@ -45,49 +46,35 @@ export function StoreOpeningNotice({
 
       <div className={styles.summary}>
         <span className={styles.summaryRegions}>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
           전국 <strong>{groups.length}</strong>개 지역
         </span>
-        <span className={styles.summaryTotal}>가맹점 <strong>{storeCount}</strong><span>곳</span></span>
+        <span className={styles.summaryTotal}>가맹점 <strong>{stores.length}</strong><span>곳</span></span>
       </div>
 
       <div className={styles.directory}>
         <div className={styles.directoryHeading}>
           <div>
-            <h3>지역별 가맹점</h3>
+            <h3>지역별 매장 안내</h3>
             <p className={styles.description}>{description}</p>
           </div>
           <span className={styles.scrollHint} aria-label="아래로 내려 전체 가맹점을 확인하세요">전체 목록 <span aria-hidden="true">↓</span></span>
         </div>
-        <dl className={styles.groups}>
-          {groups.map((group) => (
-            <div key={group.region} className={styles.regionRow}>
-              <dt className={styles.region}>
-                <span className={styles.regionName}>
-                  <svg viewBox="0 0 16 20" fill="none" aria-hidden="true">
-                    <path d="M14 7c0 4-6 11-6 11S2 11 2 7a6 6 0 1 1 12 0Z" stroke="currentColor" strokeWidth="1.3" />
-                    <circle cx="8" cy="7" r="2" fill="currentColor" />
-                  </svg>
-                  {group.region}
-                </span>
-                <span className={styles.regionCount}>{group.stores.length}곳</span>
-              </dt>
-              <dd className={styles.regionStores}>
-                <ul className={styles.stores} aria-label={`${group.region} 가맹점`}>
-                  {group.stores.map((store) => (
-                    <li key={store.id} className={styles.store}>
-                      <span>{store.name}</span>
-                      {store.note && <span className={styles.storeNote}>{store.note}</span>}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+        <ul className={styles.stores} aria-label="전국 가맹점 목록">
+          {stores.map((store, index) => (
+            <li key={store.id} className={styles.store}>
+              <div className={styles.storeBody}>
+                <div className={styles.storeMeta}>
+                  <span className={styles.storeRegion}>{store.region}</span>
+                  <span className={styles.storeNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <span className={styles.storeName}>{store.name}</span>
+              </div>
+              <div className={styles.storeSignature} aria-hidden="true">
+                <Image src="/images/logos/ddukson-gukbap.png" alt="" width={54} height={22} sizes="54px" />
+              </div>
+            </li>
           ))}
-        </dl>
+        </ul>
         <p className={styles.closingLine}>뜨끈한 한 그릇이 생각날 때,<br />가까운 뚝손국밥에서 만나요.</p>
       </div>
     </div>

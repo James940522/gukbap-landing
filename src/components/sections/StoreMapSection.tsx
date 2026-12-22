@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,6 +12,7 @@ import styles from "./StoreMapSection.module.css";
 
 const MAP_KEY = process.env.NEXT_PUBLIC_KAKAO_MAP_KEY ?? "";
 const INITIAL_CENTER = { latitude: 36.5, longitude: 127.5 };
+const STORES_PER_PAGE = 4;
 type MobileTab = "list" | "map";
 type MapStatus = "loading" | "ready" | "error" | "unavailable";
 type DataStatus = "loading" | "ready" | "error";
@@ -65,6 +67,7 @@ export function StoreMapSection({
   const hasDirectoryRef = useRef(initialStores !== undefined && !initialError);
   const [dataAttempt, setDataAttempt] = useState(0);
   const [query, setQuery] = useState("");
+  const [listPage, setListPage] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectionAttempt, setSelectionAttempt] = useState(0);
   const [mobileTab, setMobileTab] = useState<MobileTab>("list");
@@ -72,6 +75,7 @@ export function StoreMapSection({
   const [mapAttempt, setMapAttempt] = useState(0);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapPanelRef = useRef<HTMLDivElement>(null);
+  const listPanelRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<KakaoMap | null>(null);
   const sdkRef = useRef<KakaoMapsNamespace | null>(null);
   const pinsRef = useRef<Map<string, Pin>>(new Map());
@@ -81,6 +85,10 @@ export function StoreMapSection({
   const mapMountedRef = useRef(false);
   const mobileSelectionRef = useRef(false);
   const filteredStores = useMemo(() => filterStores(stores, query), [stores, query]);
+  const pageCount = Math.max(1, Math.ceil(filteredStores.length / STORES_PER_PAGE));
+  const currentPage = Math.min(listPage, pageCount);
+  const pageStart = (currentPage - 1) * STORES_PER_PAGE;
+  const pagedStores = filteredStores.slice(pageStart, pageStart + STORES_PER_PAGE);
   const selectedStore = useMemo(() => filteredStores.find((store) => store.id === selectedId) ?? null, [filteredStores, selectedId]);
   const missingCoordinates = filteredStores.filter((store) => store.address.trim() && !hasStoreCoordinates(store)).length;
   const missingAddresses = filteredStores.filter((store) => !store.address.trim()).length;
@@ -180,13 +188,15 @@ export function StoreMapSection({
   const selectStore = useCallback((store: Store, fromList = false) => {
     focusSelectionRef.current = true;
     setSelectedId(store.id);
+    const index = filteredStores.findIndex((item) => item.id === store.id);
+    if (index >= 0) setListPage(Math.floor(index / STORES_PER_PAGE) + 1);
     setSelectionAttempt((attempt) => attempt + 1);
     setMobileTab("map");
     if (fromList && window.matchMedia("(max-width: 899px)").matches) {
       mobileSelectionRef.current = true;
       mapTabRef.current?.focus({ preventScroll: true });
     }
-  }, []);
+  }, [filteredStores]);
 
   // Move only after an explicit mobile list selection and its map tab has rendered.
   useEffect(() => {
@@ -348,7 +358,21 @@ export function StoreMapSection({
     focusSelectionRef.current = false;
     mobileSelectionRef.current = false;
     setQuery(value);
+    setListPage(1);
     if (selectedId && !filterStores(stores, value).some((store) => store.id === selectedId)) setSelectedId(null);
+  };
+
+  const changeListPage = (page: number) => {
+    setListPage(Math.max(1, Math.min(pageCount, page)));
+    requestAnimationFrame(() => {
+      const panel = listPanelRef.current;
+      if (!panel) return;
+      panel.focus({ preventScroll: true });
+      panel.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    });
   };
 
   const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -403,7 +427,7 @@ export function StoreMapSection({
           <div className={styles.resultsSummary} role="status" aria-live="polite">
             {dataStatus === "loading" ? "매장 목록을 불러오는 중입니다." : dataStatus === "error" ? "매장 정보를 확인할 수 없습니다." : <><span>검색 결과 <strong>{filteredStores.length}</strong>개</span>{filteredStores.length > 0 && <span className={styles.resultsHint} aria-hidden="true">매장을 선택해 위치를 확인하세요</span>}</>}
           </div>
-          <div id={listPanelId} role="tabpanel" aria-labelledby={listTabId} tabIndex={0} className={`${styles.listPanel} ${mobileTab === "map" ? styles.mobileHidden : ""}`} aria-busy={dataStatus === "loading"}>
+          <div ref={listPanelRef} id={listPanelId} role="tabpanel" aria-labelledby={listTabId} tabIndex={0} className={`${styles.listPanel} ${mobileTab === "map" ? styles.mobileHidden : ""}`} aria-busy={dataStatus === "loading"}>
             {dataStatus === "loading" ? (
               <div className={styles.empty}><span className={styles.statusMark} aria-hidden="true">···</span><p>가까운 매장을 찾고 있습니다.</p></div>
             ) : dataStatus === "error" ? (
@@ -414,15 +438,27 @@ export function StoreMapSection({
               <div className={styles.empty}><p>검색 결과가 없습니다.</p><span>다른 지역이나 매장명으로 검색해보세요.</span><button type="button" className={`button button-secondary ${styles.retry}`} onClick={() => updateQuery("")}>전체 매장 보기</button></div>
             ) : (
               <ul className={styles.storeList}>
-                {filteredStores.map((store) => (
+                {pagedStores.map((store) => (
                   <li key={store.id} className={`${styles.storeItem} ${selectedId === store.id ? styles.storeSelected : ""}`}>
-                    <div className={styles.storeTopline}><span>{store.region || "매장 안내"}</span>{!hasStoreCoordinates(store) && <span className={styles.coordinateNote}>{store.address.trim() ? "지도 위치 확인 중" : "주소 준비 중"}</span>}</div>
-                    <h3><button type="button" className={styles.storeSelect} aria-pressed={selectedId === store.id} aria-label={`${store.name} 매장 상세 보기`} onClick={() => selectStore(store, true)}><span className={styles.storeName}>{store.name}</span><ArrowIcon /></button></h3>
-                    <p className={styles.address}>{store.address || "주소 준비 중"}</p>
+                    <div className={styles.storeBrand} aria-hidden="true">
+                      <Image src="/images/logos/ddukson-gukbap.png" alt="" width={100} height={40} sizes="(max-width: 499px) 64px, 80px" />
+                    </div>
+                    <div className={styles.storeDetails}>
+                      <div className={styles.storeTopline}><span>{store.region || "매장 안내"}</span>{!hasStoreCoordinates(store) && <span className={styles.coordinateNote}>{store.address.trim() ? "지도 위치 확인 중" : "주소 준비 중"}</span>}</div>
+                      <h3><button type="button" className={styles.storeSelect} aria-pressed={selectedId === store.id} aria-label={`${store.name} 매장 상세 보기`} onClick={() => selectStore(store, true)}><span className={styles.storeName}>{store.name}</span><ArrowIcon /></button></h3>
+                    </div>
+                    <p className={`${styles.address} ${styles.storeAddress}`}>{store.address || "주소 준비 중"}</p>
                     <div className={styles.storeActions}><StorePhone store={store} /><DirectionsLink store={store} /></div>
                   </li>
                 ))}
               </ul>
+            )}
+            {filteredStores.length > STORES_PER_PAGE && (
+              <nav className={styles.pagination} aria-label="매장 목록 페이지">
+                <button type="button" disabled={currentPage === 1} onClick={() => changeListPage(currentPage - 1)} aria-label="이전 매장 목록">이전</button>
+                <span role="status" aria-live="polite"><strong>{pageStart + 1}–{Math.min(pageStart + STORES_PER_PAGE, filteredStores.length)}</strong> / {filteredStores.length}개</span>
+                <button type="button" disabled={currentPage === pageCount} onClick={() => changeListPage(currentPage + 1)} aria-label="다음 매장 목록">다음</button>
+              </nav>
             )}
           </div>
           {dataStatus === "ready" && missingCoordinates > 0 && <p className={styles.locationNotice}>지도 위치가 확인되지 않은 매장은 주소로 검색할 수 있습니다.</p>}
