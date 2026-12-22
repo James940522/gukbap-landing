@@ -1,4 +1,6 @@
 .section {
+  --store-border: color-mix(in srgb, var(--gold-light) 78%, var(--surface));
+  --store-rule: color-mix(in srgb, var(--gold) 58%, transparent);
   border-top: 1px solid var(--border-subtle);
   background: var(--background);
 }
@@ -12,12 +14,11 @@
 
 .sidebar { min-width: 0; }
 .heading { margin-bottom: 30px; }
-.eyebrow { margin-bottom: 16px; letter-spacing: 0.14em; }
 .title { font-size: clamp(30px, 2.6vw, 38px); line-height: 1.5; }
 .introduction { margin-top: 16px; color: var(--text-muted); font-size: 15px; line-height: 1.8; }
 .search { margin-bottom: 22px; }
 .searchLabel { display: block; margin-bottom: 10px; font-size: 13px; color: var(--text-muted); }
-.searchField { display: flex; align-items: center; min-height: 54px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--input-background); }
+.searchField { display: flex; align-items: center; min-height: 54px; border: 2px solid var(--store-border); border-radius: 6px; background: var(--input-background); }
 .searchField > svg { width: 20px; height: 20px; margin-left: 16px; flex-shrink: 0; color: var(--accent-text); }
 .searchField input { width: 100%; min-width: 0; padding: 15px 12px; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--text-primary); }
 .searchField input::placeholder { color: var(--text-muted); opacity: 1; }
@@ -28,13 +29,13 @@
 .resultsSummary { margin-bottom: 12px; color: var(--text-muted); font-size: 13px; }
 .resultsSummary strong { color: var(--accent-text); font-weight: 650; }
 .resultsHint { display: none; }
-.listPanel { min-height: 270px; max-height: 360px; overflow-y: auto; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
+.listPanel { min-height: 270px; max-height: 360px; overflow-y: auto; border-top: 2px solid var(--store-border); border-bottom: 2px solid var(--store-border); scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
 .listPanel::-webkit-scrollbar { display: block; width: 3px; }
 .listPanel::-webkit-scrollbar-thumb { background: var(--gold-dark); }
 .storeList { margin: 0; padding: 0; list-style: none; }
-.storeItem { padding: 18px 16px; border-bottom: 1px solid var(--border-subtle); border-left: 2px solid transparent; transition: background-color 0.2s, border-color 0.2s; }
+.storeItem { padding: 18px 16px; border-bottom: 1px solid var(--store-rule); border-left: 3px solid transparent; transition: background-color 0.2s, border-color 0.2s; }
 .storeItem:last-child { border-bottom: 0; }
-.storeSelected { background: var(--accent-tint); border-left-color: var(--gold); }
+.storeSelected { background: var(--accent-tint); border-left-color: var(--gold-light); }
 .storeTopline { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--accent-text); font-size: 12px; }
 .coordinateNote { color: var(--text-muted); font-size: 11px; }
 .storeSelect { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 44px; padding: 3px 0; background: transparent; color: var(--ivory); border: 0; font: inherit; font-size: 20px; font-weight: 650; text-align: left; cursor: pointer; }
@@ -56,12 +57,12 @@ a.phone:hover { color: var(--accent-text); }
 .retry { margin-top: 8px; min-height: 44px; padding-inline: 18px; font-size: 13px; }
 .locationNotice { margin-top: 12px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 .tabs, .backToList { display: none; }
-.mapPanel { position: relative; min-width: 0; min-height: 680px; overflow: hidden; border: 1px solid var(--border-gold); border-radius: 8px; background: var(--surface); color-scheme: light; scroll-margin-top: calc(var(--header-height) + 12px); }
+.mapPanel { position: relative; min-width: 0; min-height: 680px; overflow: hidden; border: 3px solid var(--store-border); border-radius: 8px; background: var(--surface); color-scheme: light; scroll-margin-top: calc(var(--header-height) + 12px); }
 .mapCanvas { position: absolute; inset: 0; }
 .mapState { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; gap: 14px; color: var(--text-muted); background: var(--surface); font-size: 14px; text-align: center; }
 .mapState .mapStateTitle { margin-top: 4px; color: var(--ivory); font-size: 18px; }
-.mapNotice { position: absolute; z-index: 3; inset: 22px 22px auto; padding: 12px 16px; border: 1px solid var(--border-gold); border-radius: 6px; background: var(--surface); color: var(--text-primary); font-size: 13px; text-align: center; }
-.selectedCard { position: absolute; z-index: 5; bottom: 24px; left: 24px; right: 24px; max-width: 400px; padding: 16px 20px 20px; border: 1px solid var(--border-gold); border-radius: 6px; background: var(--surface); color: var(--text-primary); color-scheme: dark; }
+.mapNotice { position: absolute; z-index: 3; inset: 22px 22px auto; padding: 12px 16px; border: 2px solid var(--store-border); border-radius: 6px; background: var(--surface); color: var(--text-primary); font-size: 13px; text-align: center; }
+.selectedCard { position: absolute; z-index: 5; bottom: 24px; left: 24px; right: 24px; max-width: 400px; padding: 16px 20px 20px; border: 2px solid var(--store-border); border-radius: 6px; background: var(--surface); color: var(--text-primary); color-scheme: dark; }
 .cardTopline { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
 .cardIdentity { min-width: 0; }
 .cardIdentity > span { display: block; margin-bottom: 4px; }
@@ -71,12 +72,12 @@ a.phone:hover { color: var(--accent-text); }
 .cardActions { margin-top: 16px; }
 .cardDirections { min-height: 44px; padding-inline: 17px; gap: 16px; margin-left: auto; font-size: 14px; }
 .cardLocationNote { margin-top: 6px; color: var(--accent-text); font-size: 12px; }
-.pin { position: relative; display: flex; align-items: center; justify-content: center; width: 64px; height: 44px; padding: 5px; border: 2px solid var(--gold); border-radius: 6px; background: var(--deep-brown); cursor: pointer; transform: translateY(-20%); box-shadow: 0 2px 4px rgb(17 17 15 / 20%); }
-.pin::after { content: ""; position: absolute; bottom: -7px; left: calc(50% - 6px); width: 10px; height: 10px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); background: var(--deep-brown); transform: rotate(45deg); }
-.pin img { display: block; width: 48px; height: 20px; object-fit: contain; }
-.pinSelected { border-color: var(--gold-light); background: var(--main-black); outline: 2px solid var(--ivory); outline-offset: 3px; }
-.pinSelected::after { border-color: var(--gold-light); background: var(--main-black); }
-.pin:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
+.pin { --pin-fill: var(--deep-brown); --pin-stroke: var(--gold-light); position: relative; display: block; width: 56px; height: 70px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.pinShape { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; fill: var(--pin-fill); stroke: var(--pin-stroke); stroke-width: 3.5; stroke-linejoin: round; filter: drop-shadow(0 2px 2px rgb(17 17 15 / 28%)); pointer-events: none; }
+.pin img { position: absolute; top: 19px; left: 8px; display: block; width: 40px; height: 18px; object-fit: contain; pointer-events: none; }
+.pinSelected { --pin-fill: var(--surface-elevated); --pin-stroke: var(--ivory); }
+.pin:focus-visible { outline: none; }
+.pin:focus-visible .pinShape { stroke: var(--ivory); stroke-width: 4.5; filter: drop-shadow(0 0 4px var(--gold-light)); }
 .storeSelect, .selectedCard h3 { word-break: normal; overflow-wrap: anywhere; }
 
 @media (max-width: 1099px) and (min-width: 900px) {
@@ -88,24 +89,23 @@ a.phone:hover { color: var(--accent-text); }
 @media (max-width: 899px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .heading { margin-bottom: 24px; }
-  .eyebrow { margin-bottom: 12px; }
   .title { font-size: clamp(30px, 4.2vw, 38px); line-height: 1.35; }
   .introduction { margin-top: 12px; font-size: 14px; line-height: 1.75; }
   .desktopBreak { display: none; }
   .search { margin-bottom: 18px; }
   .searchField input { font-size: 16px; }
-  .tabs { display: flex; margin-bottom: 16px; overflow: hidden; border: 1px solid var(--border-gold); border-radius: 6px; background: var(--surface); }
+  .tabs { display: flex; margin-bottom: 16px; overflow: hidden; border: 2px solid var(--store-border); border-radius: 6px; background: var(--surface); }
   .tabs, .tabs button { scroll-margin-top: calc(var(--header-height) + 12px); }
-  .tabs button { flex: 1; min-height: 48px; padding: 12px 16px; border: 0; border-bottom: 2px solid transparent; background: transparent; font: inherit; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; }
-  .tabs button + button { border-left: 1px solid var(--border-subtle); }
-  .tabs button[aria-selected="true"] { border-bottom-color: var(--gold); color: var(--accent-text); background: var(--accent-tint); }
+  .tabs button { flex: 1; min-height: 48px; padding: 12px 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .tabs button + button { border-left: 1px solid var(--store-rule); }
+  .tabs button[aria-selected="true"] { border-bottom-color: var(--gold-light); color: var(--accent-text); background: var(--accent-tint); }
   .listPanel { min-height: 280px; max-height: min(58svh, 440px); overscroll-behavior-y: contain; scroll-padding-block: 8px; }
   .mobileHidden { display: none; }
   .resultsSummary { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; margin-bottom: 12px; }
   .resultsHint { display: inline; font-size: 11px; }
   .locationNotice { margin-top: 10px; margin-bottom: 12px; }
   .mapPanel { min-height: 360px; height: clamp(360px, 59svh, 560px); margin-top: 3px; }
-  .backToList { position: absolute; z-index: 6; top: 12px; left: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 13px; background: var(--surface); border: 1px solid var(--border-gold); border-radius: 6px; color: var(--text-primary); font: inherit; font-size: 13px; cursor: pointer; }
+  .backToList { position: absolute; z-index: 6; top: 12px; left: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 13px; background: var(--surface); border: 2px solid var(--store-border); border-radius: 6px; color: var(--text-primary); font: inherit; font-size: 13px; cursor: pointer; }
   .selectedCard { bottom: 12px; left: 12px; right: 12px; max-width: none; max-height: 56%; overflow-y: auto; padding: 12px 14px 14px; overscroll-behavior-y: contain; }
   .cardTopline { min-height: 40px; align-items: flex-start; }
   .cardIdentity > span { font-size: 10px; line-height: 1.4; }
@@ -115,8 +115,9 @@ a.phone:hover { color: var(--accent-text); }
   .cardActions { margin-top: 8px; }
   .cardDirections { min-height: 44px; padding: 10px 14px; gap: 12px; font-size: 13px; }
   .mapNotice { top: 68px; inset-inline: 12px; }
-  .pin { width: 48px; height: 44px; padding: 4px; }
-  .pin img { width: 36px; height: 18px; }
+  .pin { width: 44px; height: 54px; }
+  .pinShape { inset: auto 2px 0; width: 40px; height: 50px; }
+  .pin img { top: 18px; left: 8px; width: 28px; height: 13px; }
 }
 
 @media (max-width: 499px) {

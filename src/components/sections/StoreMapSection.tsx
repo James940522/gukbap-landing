@@ -217,7 +217,7 @@ export function StoreMapSection({
     } else if (positionedStores.length > 1) {
       const bounds = new sdk.LatLngBounds();
       positionedStores.forEach((store) => bounds.extend(new sdk.LatLng(store.latitude, store.longitude)));
-      map.setBounds(bounds, 54, 40, 54, 40);
+      map.setBounds(bounds, 80, 40, 62, 40);
     }
   }, [filteredStores]);
 
@@ -238,12 +238,20 @@ export function StoreMapSection({
         button.className = styles.pin;
         button.setAttribute("aria-label", `${store.name} 매장 상세 보기`);
         button.setAttribute("aria-pressed", "false");
+        const shape = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        shape.setAttribute("viewBox", "0 0 56 70");
+        shape.setAttribute("aria-hidden", "true");
+        shape.setAttribute("focusable", "false");
+        shape.setAttribute("class", styles.pinShape);
+        const outline = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        outline.setAttribute("d", "M28 2C13.64 2 2 13.64 2 28c0 19.5 26 40.25 26 40.25S54 47.5 54 28C54 13.64 42.36 2 28 2Z");
+        shape.appendChild(outline);
         const logo = document.createElement("img");
         logo.src = "/images/logos/ddukson-gukbap.png";
         logo.alt = "";
         logo.width = 48;
         logo.height = 20;
-        button.appendChild(logo);
+        button.append(shape, logo);
         const onClick = () => selectStore(store);
         button.addEventListener("click", onClick);
         try {
@@ -377,7 +385,6 @@ export function StoreMapSection({
       <div className={`container ${styles.layout}`}>
         <div className={styles.sidebar}>
           <Reveal className={styles.heading}>
-            <p className={`small-label ${styles.eyebrow}`}>FIND DDUKSON</p>
             <Heading id="stores-title" className={`section-title ${styles.title}`}>가까운 뚝손국밥을<br />찾아보세요</Heading>
             <p className={styles.introduction}>전국 뚝손국밥 매장을 확인하고,<br className={styles.desktopBreak} /> 가까운 매장을 만나보세요.</p>
           </Reveal>

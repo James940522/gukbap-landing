@@ -168,8 +168,8 @@ export function FloatingInquiry() {
             className={styles.desk}
             aria-label="빠른 가맹문의"
             initial={{ opacity: 0, y: reducedMotion ? 0 : "100%" }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reducedMotion ? 0 : "100%" }}
+            animate={{ opacity: 1, y: 0, pointerEvents: "auto" }}
+            exit={{ opacity: 0, y: reducedMotion ? 0 : "100%", pointerEvents: "none" }}
             transition={transition}
             onAnimationComplete={() => {
               if (focusPanel.current) {
