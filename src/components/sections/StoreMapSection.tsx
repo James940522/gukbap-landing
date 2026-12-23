@@ -409,7 +409,6 @@ export function StoreMapSection({
         <div className={styles.sidebar}>
           <Reveal className={styles.heading}>
             <Heading id="stores-title" className={`section-title ${styles.title}`}>가까운 뚝손국밥을<br />찾아보세요</Heading>
-            <p className={styles.introduction}>전국 뚝손국밥 매장을 확인하고,<br className={styles.desktopBreak} /> 가까운 매장을 만나보세요.</p>
           </Reveal>
           <div className={styles.search}>
             <label htmlFor={searchId} className={styles.searchLabel}>지역·매장명·주소 검색</label>
@@ -440,14 +439,14 @@ export function StoreMapSection({
                 {filteredStores.map((store, index) => (
                   <li key={store.id} className={`${styles.storeItem} ${selectedId === store.id ? styles.storeSelected : ""} ${index < pageStart || index >= pageStart + STORES_PER_PAGE ? styles.outsidePage : ""}`}>
                     <div className={styles.storeBrand} aria-hidden="true">
-                      <Image src="/images/logos/ddukson-gukbap.png" alt="" width={100} height={40} sizes="(max-width: 499px) 64px, 80px" />
+                      <Image src="/images/logos/ddukson-gukbap.png" alt="" width={80} height={32} sizes="64px" />
                     </div>
                     <div className={styles.storeDetails}>
                       <div className={styles.storeTopline}><span>{store.region || "매장 안내"}</span>{!hasStoreCoordinates(store) && <span className={styles.coordinateNote}>{store.address.trim() ? "지도 위치 확인 중" : "주소 준비 중"}</span>}</div>
                       <h3><button type="button" className={styles.storeSelect} aria-pressed={selectedId === store.id} aria-label={`${store.name} 매장 상세 보기`} onClick={() => selectStore(store, true)}><span className={styles.storeName}>{store.name}</span><ArrowIcon /></button></h3>
                     </div>
                     <p className={`${styles.address} ${styles.storeAddress}`}>{store.address || "주소 준비 중"}</p>
-                    <div className={styles.storeActions}><StorePhone store={store} /><DirectionsLink store={store} /></div>
+                    {store.phone && <div className={styles.storeActions}><StorePhone store={store} /></div>}
                   </li>
                 ))}
               </ul>

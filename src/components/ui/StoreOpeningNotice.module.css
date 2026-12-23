@@ -8,8 +8,10 @@
 .header {
   position: relative;
   isolation: isolate;
-  min-height: 270px;
-  padding: 28px 32px 30px;
+  display: flex;
+  align-items: center;
+  min-height: 144px;
+  padding: 28px 32px;
   overflow: hidden;
   background: var(--deep-brown);
   color: var(--ivory);
@@ -34,8 +36,8 @@
 .orbit {
   position: absolute;
   right: -25px;
-  bottom: -50px;
-  width: 340px;
+  bottom: -65px;
+  width: 260px;
   aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
   border-radius: 50%;
@@ -52,75 +54,51 @@
 .bowl {
   position: absolute;
   right: -17px;
-  bottom: -42px;
+  bottom: -55px;
   display: block;
-  width: 320px;
+  width: 240px;
   height: auto;
   transform: rotate(-12deg);
   filter: drop-shadow(-10px 8px 18px rgb(16 12 9 / 35%));
 }
 
-.logo {
-  display: block;
-  width: 124px;
-  height: auto;
-}
-
 .heroCopy {
-  max-width: 290px;
-  margin-top: 20px;
+  min-width: 0;
 }
 
 .title {
   color: var(--ivory);
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 750;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.055em;
-}
-
-.title span {
-  display: block;
-  color: var(--gold-light);
-}
-
-.tagline {
-  margin-top: 14px;
-  color: var(--text-light);
-  font-size: 13px;
-  line-height: 1.7;
+  white-space: nowrap;
 }
 
 .summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 62px;
-  padding: 10px 32px;
+  justify-content: flex-end;
+  min-height: 68px;
+  padding: 12px 32px;
   border-block: 1px solid var(--gold-dark);
   background: var(--charcoal);
   color: var(--text-light);
 }
 
-.summaryRegions,
 .summaryTotal {
   display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 650;
   white-space: nowrap;
 }
 
-.summaryRegions strong {
-  font-weight: 700;
-}
-
 .summaryTotal strong {
-  margin-inline: 7px 0;
+  margin-left: 6px;
   color: var(--gold-light);
-  font-size: 30px;
-  font-weight: 650;
+  font-size: 42px;
   line-height: 1;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
@@ -129,7 +107,7 @@
 .directory {
   position: relative;
   isolation: isolate;
-  padding: 26px 32px 0;
+  padding: 24px 24px 0;
   background: var(--deep-brown);
   color: var(--text-light);
 }
@@ -183,8 +161,8 @@
 
 .stores {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
   margin: 20px 0 0;
   padding: 0;
   list-style: none;
@@ -194,7 +172,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 104px;
+  min-height: 100px;
   overflow: hidden;
   border: 2px solid color-mix(in srgb, var(--gold) 70%, var(--ivory));
   border-bottom: 4px solid var(--gold);
@@ -208,9 +186,10 @@
   isolation: isolate;
   display: flex;
   flex: 1;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 12px 10px;
+  min-width: 0;
+  padding: 16px 8px;
 }
 
 .storeBody::before {
@@ -223,12 +202,31 @@
   content: "";
 }
 
+.storeLabel {
+  min-width: 0;
+  color: var(--text-dark);
+  font-size: 17px;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.storeRegion {
+  color: var(--gold-dark);
+  font-weight: 600;
+}
+
+.storeName {
+  font-weight: 750;
+}
+
 .storeSignature {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  justify-content: flex-end;
-  height: 30px;
+  justify-content: center;
+  height: 32px;
   padding: 4px 8px;
   border-top: 1px solid var(--gold);
   background: var(--deep-brown);
@@ -241,45 +239,6 @@
   height: auto;
 }
 
-.storeMeta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  width: 100%;
-}
-
-.storeRegion {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  color: var(--gold-dark);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.storeNumber {
-  flex-shrink: 0;
-  color: var(--text-on-paper-muted);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-}
-
-.storeName {
-  display: block;
-  margin-top: 8px;
-  color: var(--text-dark);
-  font-size: 15px;
-  font-weight: 750;
-  line-height: 1.45;
-  letter-spacing: -0.025em;
-  word-break: normal;
-  overflow-wrap: anywhere;
-}
-
 .closingLine {
   padding-block: 22px;
   color: var(--text-light);
@@ -288,86 +247,66 @@
   text-align: center;
 }
 
+@media (max-width: 1099px) {
+  .storeLabel {
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (max-width: 767px) {
   .header {
-    min-height: 154px;
-    padding: 18px 24px;
-  }
-
-  .logo {
-    width: 80px;
-  }
-
-  .heroCopy {
-    max-width: 200px;
-    margin-top: 10px;
+    min-height: 96px;
+    padding: 22px 16px;
   }
 
   .title {
     font-size: 26px;
   }
 
-  .tagline {
-    display: none;
-  }
-
   .bowl {
-    right: -30px;
-    bottom: -20px;
-    width: 164px;
+    right: -28px;
+    bottom: -26px;
+    width: 132px;
   }
 
   .orbit {
-    right: -40px;
-    bottom: -31px;
-    width: 186px;
+    right: -38px;
+    bottom: -37px;
+    width: 154px;
   }
 
   .summary {
-    min-height: 48px;
-    padding-inline: 24px;
+    min-height: 60px;
+    padding: 12px 16px;
   }
 
-  .summaryRegions,
   .summaryTotal {
-    font-size: 12px;
+    font-size: 18px;
   }
 
   .summaryTotal strong {
-    font-size: 26px;
+    font-size: 36px;
   }
 
   .directory {
-    padding: 22px 24px 0;
-  }
-}
-
-@media (max-width: 599px) {
-  .stores {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 16px;
-  }
-
-  .storeBody {
-    padding: 10px 8px;
-  }
-
-  .storeName {
-    font-size: 14px;
-  }
-
-  .storeNumber {
-    font-size: 9px;
+    padding: 16px 8px 0;
   }
 
   .directoryHeading {
     align-items: flex-start;
-    gap: 12px;
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+
+  .directoryHeading h3 {
+    font-size: 15px;
   }
 
   .description {
-    max-width: 210px;
+    max-width: 220px;
+    font-size: 11px;
   }
 
   .scrollHint {
@@ -375,12 +314,49 @@
     font-size: 10px;
     gap: 5px;
   }
+
+  .stores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 12px;
+  }
+
+  .store {
+    border-width: 1.5px;
+    border-bottom-width: 3px;
+    border-radius: 3px;
+  }
+
+  .storeBody {
+    padding: 12px 2px;
+  }
+
+  .storeLabel {
+    font-size: 13px;
+  }
+
+  .storeRegion {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .storeName {
+    display: block;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .storeSignature {
+    height: 28px;
+    padding: 4px;
+  }
 }
 
 @media (max-width: 359px) {
   .header {
-    min-height: 148px;
-    padding-inline: 20px;
+    min-height: 92px;
   }
 
   .title {
@@ -389,20 +365,19 @@
 
   .bowl {
     right: -40px;
-    width: 148px;
+    width: 120px;
   }
 
   .orbit {
     right: -50px;
-    width: 170px;
+    width: 142px;
   }
 
-  .summary,
-  .directory {
-    padding-inline: 20px;
+  .storeLabel {
+    font-size: 12px;
   }
 
-  .summaryTotal strong {
-    margin-left: 3px;
+  .storeName {
+    font-size: 13px;
   }
 }

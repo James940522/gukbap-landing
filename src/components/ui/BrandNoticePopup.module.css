@@ -18,8 +18,9 @@
 }
 
 .storeDialog {
-  inset: 0;
-  margin: auto;
+  inset: 0 auto 0 clamp(20px, 3vw, 48px);
+  margin-block: auto;
+  margin-inline: 0;
 }
 
 .notices {
@@ -41,7 +42,7 @@
 }
 
 .storeContent {
-  width: min(640px, calc(100vw - 48px));
+  width: min(1000px, calc(100vw - 40px));
   border: 2px solid var(--gold);
 }
 
@@ -180,7 +181,7 @@
   }
 
   .storeContent {
-    width: min(500px, calc(100vw - 32px));
+    width: calc(100vw - 16px);
   }
 
   .controls.storeControls {

@@ -26,28 +26,16 @@ export function StoreOpeningNotice({
             alt=""
             width={360}
             height={360}
-            sizes="(max-width: 359px) 148px, (max-width: 767px) 164px, 340px"
+            sizes="(max-width: 359px) 120px, (max-width: 767px) 132px, 240px"
             className={styles.bowl}
           />
         </div>
-        <Image
-          src="/images/logos/ddukson-gukbap.png"
-          alt="뚝손국밥"
-          width={124}
-          height={50}
-          sizes="124px"
-          className={styles.logo}
-        />
         <div className={styles.heroCopy}>
-          <h2 id="store-opening-notice-title" className={styles.title}>전국 가맹점 <span>현황</span></h2>
-          <p className={styles.tagline}>한 그릇을 제대로.</p>
+          <h2 id="store-opening-notice-title" className={styles.title}>전국 가맹점 현황</h2>
         </div>
       </header>
 
       <div className={styles.summary}>
-        <span className={styles.summaryRegions}>
-          전국 <strong>{groups.length}</strong>개 지역
-        </span>
         <span className={styles.summaryTotal}>가맹점 <strong>{stores.length}</strong><span>곳</span></span>
       </div>
 
@@ -60,14 +48,10 @@ export function StoreOpeningNotice({
           <span className={styles.scrollHint} aria-label="아래로 내려 전체 가맹점을 확인하세요">전체 목록 <span aria-hidden="true">↓</span></span>
         </div>
         <ul className={styles.stores} aria-label="전국 가맹점 목록">
-          {stores.map((store, index) => (
+          {stores.map((store) => (
             <li key={store.id} className={styles.store}>
               <div className={styles.storeBody}>
-                <div className={styles.storeMeta}>
-                  <span className={styles.storeRegion}>{store.region}</span>
-                  <span className={styles.storeNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <span className={styles.storeName}>{store.name}</span>
+                <span className={styles.storeLabel}><span className={styles.storeRegion}>{store.region}</span>{" "}<span className={styles.storeName}>{store.name}</span></span>
               </div>
               <div className={styles.storeSignature} aria-hidden="true">
                 <Image src="/images/logos/ddukson-gukbap.png" alt="" width={54} height={22} sizes="54px" />
