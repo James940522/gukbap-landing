@@ -47,11 +47,9 @@ const emptyStoreGroups: StoreNoticeGroup[] = [];
 export function BrandNoticePopup({
   delayMs = 0,
   storeGroups = emptyStoreGroups,
-  includeBrandNotices = true,
 }: {
   delayMs?: number;
   storeGroups?: StoreNoticeGroup[];
-  includeBrandNotices?: boolean;
 }) {
   const notices = useMemo(() => [
     ...(storeGroups.length ? [{
@@ -60,8 +58,8 @@ export function BrandNoticePopup({
       storageKey: "ddukson-store-openings-notice-hidden-until",
       title: "전국 가맹점 현황",
     }] : []),
-    ...(includeBrandNotices ? brandNotices : []),
-  ], [storeGroups, includeBrandNotices]);
+    ...brandNotices,
+  ], [storeGroups]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [hideToday, setHideToday] = useState<Record<string, boolean>>({});
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
@@ -76,7 +74,8 @@ export function BrandNoticePopup({
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      const hiddenIds = notices.filter((notice) => {
+      // Keep all notices reviewable on the dev server without clearing browser storage.
+      const hiddenIds = process.env.NODE_ENV === "development" ? [] : notices.filter((notice) => {
         try {
           const hiddenUntil = Number(window.localStorage.getItem(notice.storageKey));
           return Number.isFinite(hiddenUntil) && hiddenUntil > Date.now();

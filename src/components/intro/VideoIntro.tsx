@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandNoticePopup } from "@/components/ui/BrandNoticePopup";
 import type { StoreNoticeGroup } from "@/components/ui/StoreOpeningNotice";
+import { INTRO_MODE } from "./intro.constants";
 import styles from "./VideoIntro.module.css";
 
 const VIDEO_SOURCES = {
@@ -16,9 +17,12 @@ const POPUP_DELAY_MS = 1000;
 const INTRO_STORAGE_KEY = "ddukson-video-intro-seen";
 
 function shouldSkipIntro() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  // Local previews must replay after reload, even with an old session or restored scroll.
+  if (process.env.NODE_ENV === "development") return false;
+
   const navigation = window.performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      navigation?.type === "back_forward" || window.scrollY > 0) return true;
+  if (navigation?.type === "back_forward" || window.scrollY > 0) return true;
 
   if (window.location.hash) {
     try {
@@ -29,6 +33,8 @@ function shouldSkipIntro() {
       return true;
     }
   }
+
+  if (INTRO_MODE === "always") return false;
 
   try {
     if (window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "true") return true;
@@ -44,33 +50,23 @@ function shouldSkipIntro() {
 // Keep the server-rendered homepage in place; remove only the finished overlay.
 export function VideoIntro({ storeNoticeGroups = [] }: { storeNoticeGroups?: StoreNoticeGroup[] }) {
   const [state, setState] = useState<"pending" | "playing" | "finished" | "skipped">("pending");
-  const [showNotices, setShowNotices] = useState(false);
   const finish = useCallback(() => setState("finished"), []);
   const skip = useCallback(() => setState("skipped"), []);
 
   useEffect(() => {
-    const dismissDelayedNotices = () => setShowNotices(false);
-    window.addEventListener("hashchange", dismissDelayedNotices);
     // SSR and hydration both expose the homepage before browser-only policy checks.
     const frame = requestAnimationFrame(() => {
-      const navigation = window.performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-      // Keep direct section links and history restoration focused on their destination.
-      setShowNotices(!window.location.hash && navigation?.type !== "back_forward");
       setState(shouldSkipIntro() ? "skipped" : "playing");
     });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", dismissDelayedNotices);
-    };
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
     <>
-      {(state === "finished" || state === "skipped") && showNotices ? (
+      {state === "finished" || state === "skipped" ? (
         <BrandNoticePopup
           delayMs={POPUP_DELAY_MS}
           storeGroups={storeNoticeGroups}
-          includeBrandNotices={state === "finished"}
         />
       ) : state === "playing" ? (
         <VideoIntroPlayer onComplete={finish} onSkip={skip} />

@@ -42,7 +42,7 @@
 }
 
 .storeContent {
-  width: min(1000px, calc(100vw - 40px));
+  width: min(900px, calc(100vw - 40px));
   border: 2px solid var(--gold);
 }
 
