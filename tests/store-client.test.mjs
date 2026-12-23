@@ -34,6 +34,7 @@ test("server-provided store name, address and telephone are present before API o
     "@/components/ui/Reveal": { Reveal: ({ children, className }) => react.createElement("div", { className }, children) },
     "@/lib/kakao-maps": { loadKakaoMaps: () => { throw new Error("must not load during server render"); } },
     "@/lib/store-search": search,
+    "../../../assets/logos/originals/ddukson-gukbap.jpeg": { src: "/store-logo.jpeg", width: 1254, height: 1254 },
     "./StoreMapSection.module.css": {},
   });
   const html = renderToStaticMarkup(react.createElement(StoreMapSection, { initialStores: [store] }));

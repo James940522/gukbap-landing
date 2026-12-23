@@ -1,8 +1,7 @@
 .notice {
-  background: var(--ivory);
-  color: var(--text-dark);
+  background: var(--background-deep);
+  color: var(--text-light);
   text-align: left;
-  color-scheme: light;
 }
 
 .header {
@@ -10,160 +9,95 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: 144px;
-  padding: 28px 32px;
+  min-height: 104px;
+  padding: 20px 24px;
   overflow: hidden;
-  background: var(--deep-brown);
-  color: var(--ivory);
+  border-bottom: 1px solid var(--border-gold);
+  background: var(--background-deep);
 }
 
 .header::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/images/backgrounds/dark-stone.webp") center / cover;
-  opacity: 0.18;
-  content: "";
-}
-
-.artwork {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.orbit {
-  position: absolute;
-  right: -25px;
-  bottom: -65px;
-  width: 260px;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
-  border-radius: 50%;
-}
-
-.orbit::after {
-  position: absolute;
-  inset: 12px;
-  border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
-  border-radius: inherit;
+  background: url("/images/backgrounds/gold-brush-ring.webp") right 12% / 100% auto no-repeat;
+  opacity: 0.85;
   content: "";
 }
 
 .bowl {
   position: absolute;
-  right: -17px;
-  bottom: -55px;
+  z-index: -1;
+  right: -12px;
+  top: 50%;
   display: block;
-  width: 240px;
+  width: 180px;
   height: auto;
-  transform: rotate(-12deg);
-  filter: drop-shadow(-10px 8px 18px rgb(16 12 9 / 35%));
-}
-
-.heroCopy {
-  min-width: 0;
+  transform: translateY(-50%) rotate(-12deg);
+  filter: drop-shadow(-8px 6px 12px rgb(16 12 9 / 45%));
 }
 
 .title {
   color: var(--ivory);
-  font-size: 36px;
-  font-weight: 750;
-  line-height: 1.25;
-  letter-spacing: -0.055em;
+  font-size: 30px;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
   white-space: nowrap;
-}
-
-.summary {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-height: 68px;
-  padding: 12px 32px;
-  border-block: 1px solid var(--gold-dark);
-  background: var(--charcoal);
-  color: var(--text-light);
-}
-
-.summaryTotal {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 22px;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.summaryTotal strong {
-  margin-left: 6px;
-  color: var(--gold-light);
-  font-size: 42px;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
 }
 
 .directory {
-  position: relative;
-  isolation: isolate;
-  padding: 24px 24px 0;
-  background: var(--deep-brown);
-  color: var(--text-light);
-}
-
-.directory::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("/asset/bg/hanji-texture.svg") center / 500px;
-  opacity: 0.04;
-  pointer-events: none;
-  content: "";
+  padding: 0 16px;
+  background: var(--surface);
 }
 
 .directoryHeading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 2px solid var(--gold-dark);
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--border-gold);
 }
 
 .directoryHeading h3 {
   color: var(--ivory);
-  font-size: 17px;
-  font-weight: 750;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
   letter-spacing: -0.035em;
 }
 
 .description {
-  margin-top: 5px;
-  color: var(--text-light);
+  margin-top: 3px;
+  color: var(--text-muted);
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.5;
 }
 
-.scrollHint {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  color: var(--text-light);
-  font-size: 11px;
-}
-
-.scrollHint > span {
-  color: var(--gold-light);
+.summaryTotal {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--ivory);
   font-size: 18px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.summaryTotal strong {
+  margin-left: 4px;
+  color: var(--accent-text);
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
 }
 
 .stores {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin: 20px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -172,11 +106,10 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 100px;
+  min-height: 76px;
   overflow: hidden;
-  border: 2px solid color-mix(in srgb, var(--gold) 70%, var(--ivory));
-  border-bottom: 4px solid var(--gold);
-  border-radius: 4px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
   background: var(--ivory);
   color: var(--text-dark);
 }
@@ -189,7 +122,7 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding: 16px 8px;
+  padding: 4px;
 }
 
 .storeBody::before {
@@ -197,24 +130,25 @@
   inset: 0;
   z-index: -1;
   background: url("/asset/bg/hanji-texture.svg") center / 360px;
-  opacity: 0.05;
+  opacity: 0.16;
   pointer-events: none;
   content: "";
 }
 
 .storeLabel {
   min-width: 0;
-  color: var(--text-dark);
-  font-size: 17px;
-  line-height: 1.45;
-  letter-spacing: -0.04em;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
   text-align: center;
-  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .storeRegion {
   color: var(--gold-dark);
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 650;
 }
 
 .storeName {
@@ -226,158 +160,135 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 4px 8px;
+  height: 24px;
   border-top: 1px solid var(--gold);
-  background: var(--deep-brown);
+  background: var(--background-deep);
 }
 
 .storeSignature img {
   display: block;
-  width: 54px;
+  width: 42px;
   max-width: 100%;
   height: auto;
 }
 
 .closingLine {
-  padding-block: 22px;
+  padding-block: 14px;
   color: var(--text-light);
   font-size: 12px;
-  line-height: 1.9;
+  line-height: 1.7;
   text-align: center;
-}
-
-@media (max-width: 1099px) {
-  .storeLabel {
-    white-space: normal;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
 }
 
 @media (max-width: 767px) {
   .header {
-    min-height: 96px;
-    padding: 22px 16px;
+    min-height: 80px;
+    padding: 14px 12px;
+  }
+
+  .header::before {
+    background-size: max(100%, 360px) auto;
   }
 
   .title {
-    font-size: 26px;
+    font-size: 22px;
   }
 
   .bowl {
-    right: -28px;
-    bottom: -26px;
-    width: 132px;
-  }
-
-  .orbit {
-    right: -38px;
-    bottom: -37px;
-    width: 154px;
-  }
-
-  .summary {
-    min-height: 60px;
-    padding: 12px 16px;
-  }
-
-  .summaryTotal {
-    font-size: 18px;
-  }
-
-  .summaryTotal strong {
-    font-size: 36px;
+    right: calc(12% - 56px);
+    width: 112px;
   }
 
   .directory {
-    padding: 16px 8px 0;
+    padding-inline: 8px;
   }
 
   .directoryHeading {
-    align-items: flex-start;
-    gap: 8px;
-    padding-bottom: 12px;
+    gap: 6px;
+    padding: 10px 2px;
   }
 
   .directoryHeading h3 {
-    font-size: 15px;
+    font-size: 13px;
   }
 
   .description {
-    max-width: 220px;
     font-size: 11px;
+    letter-spacing: -0.02em;
   }
 
-  .scrollHint {
-    margin-top: 3px;
-    font-size: 10px;
-    gap: 5px;
+  .summaryTotal {
+    gap: 3px;
+    font-size: 16px;
+  }
+
+  .summaryTotal strong {
+    margin-left: 2px;
+    font-size: 28px;
   }
 
   .stores {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-    margin-top: 12px;
+    gap: 5px;
+    margin-top: 10px;
   }
 
   .store {
-    border-width: 1.5px;
-    border-bottom-width: 3px;
-    border-radius: 3px;
+    min-height: 58px;
+    border-radius: 4px;
   }
 
   .storeBody {
-    padding: 12px 2px;
+    padding: 0 2px;
   }
 
   .storeLabel {
-    font-size: 13px;
+    font-size: clamp(10px, 3vw, 12px);
+    line-height: 1.15;
   }
 
   .storeRegion {
     display: block;
-    margin-bottom: 6px;
-    font-size: 11px;
-    line-height: 1.4;
+    margin-bottom: 1px;
+    font-size: 10px;
   }
 
   .storeName {
     display: block;
-    font-size: 14px;
-    line-height: 1.4;
+    word-break: normal;
+    text-wrap: balance;
   }
 
   .storeSignature {
-    height: 28px;
-    padding: 4px;
+    height: 18px;
+  }
+
+  .storeSignature img {
+    width: 34px;
   }
 }
 
 @media (max-width: 359px) {
   .header {
-    min-height: 92px;
+    min-height: 76px;
   }
 
   .title {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .bowl {
-    right: -40px;
-    width: 120px;
+    right: -16px;
+    width: 100px;
   }
 
-  .orbit {
-    right: -50px;
-    width: 142px;
+  .description {
+    font-size: 10px;
+    text-wrap: balance;
   }
 
-  .storeLabel {
-    font-size: 12px;
-  }
-
-  .storeName {
-    font-size: 13px;
+  .storeRegion {
+    margin-bottom: 0;
+    font-size: 9px;
   }
 }

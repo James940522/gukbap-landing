@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,11 +8,16 @@ import { loadKakaoMaps } from "@/lib/kakao-maps";
 import { filterStores, getStoreDirections, getStorePhoneHref, hasStoreCoordinates, readStoresResponse } from "@/lib/store-search";
 import type { KakaoCustomOverlay, KakaoMap, KakaoMapsNamespace } from "@/types/kakao-maps";
 import type { Store } from "@/types/stores";
+import storeLogo from "../../../assets/logos/originals/ddukson-gukbap.jpeg";
 import styles from "./StoreMapSection.module.css";
 
 const MAP_KEY = process.env.NEXT_PUBLIC_KAKAO_MAP_KEY ?? "";
 const INITIAL_CENTER = { latitude: 36.5, longitude: 127.5 };
 const STORES_PER_PAGE = 4;
+const storeLogoProps = { src: storeLogo, width: 80, height: 80 };
+// Kakao overlays use native DOM nodes. Reuse the list's optimized logo URLs.
+const { props: pinLogo } = getImageProps({ ...storeLogoProps, alt: "" });
+
 type MobileTab = "list" | "map";
 type MapStatus = "loading" | "ready" | "error" | "unavailable";
 type DataStatus = "loading" | "ready" | "error";
@@ -256,10 +261,11 @@ export function StoreMapSection({
         outline.setAttribute("d", "M28 2C13.64 2 2 13.64 2 28c0 19.5 26 40.25 26 40.25S54 47.5 54 28C54 13.64 42.36 2 28 2Z");
         shape.appendChild(outline);
         const logo = document.createElement("img");
-        logo.src = "/images/logos/ddukson-gukbap.png";
+        if (pinLogo.srcSet) logo.srcset = pinLogo.srcSet;
+        logo.src = pinLogo.src;
         logo.alt = "";
-        logo.width = 48;
-        logo.height = 20;
+        logo.width = 44;
+        logo.height = 44;
         button.append(shape, logo);
         const onClick = () => selectStore(store);
         button.addEventListener("click", onClick);
@@ -439,7 +445,7 @@ export function StoreMapSection({
                 {filteredStores.map((store, index) => (
                   <li key={store.id} className={`${styles.storeItem} ${selectedId === store.id ? styles.storeSelected : ""} ${index < pageStart || index >= pageStart + STORES_PER_PAGE ? styles.outsidePage : ""}`}>
                     <div className={styles.storeBrand} aria-hidden="true">
-                      <Image src="/images/logos/ddukson-gukbap.png" alt="" width={80} height={32} sizes="64px" />
+                      <Image {...storeLogoProps} alt="" />
                     </div>
                     <div className={styles.storeDetails}>
                       <div className={styles.storeTopline}><span>{store.region || "매장 안내"}</span>{!hasStoreCoordinates(store) && <span className={styles.coordinateNote}>{store.address.trim() ? "지도 위치 확인 중" : "주소 준비 중"}</span>}</div>

@@ -1,7 +1,8 @@
 .section {
   --store-border: color-mix(in srgb, var(--gold-light) 78%, var(--surface));
   --store-rule: color-mix(in srgb, var(--gold) 58%, transparent);
-  --store-card-background: color-mix(in srgb, var(--ivory) 18%, var(--deep-brown));
+  --store-card-background: var(--background);
+  --store-logo-background: color-mix(in srgb, var(--main-black) 45%, black);
   --store-panel-height: clamp(560px, calc(100svh - var(--header-height) - 132px), 780px);
   border-top: 1px solid var(--border-subtle);
   background: var(--background);
@@ -32,11 +33,11 @@
 .resultsHint { display: none; }
 .listPanel { flex: 1; min-height: 0; padding: 3px 8px 3px 3px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold) var(--surface); scroll-margin-top: calc(var(--header-height) + 16px); }
 .storeList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.storeItem { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 14px; border: 3px solid var(--store-border); border-radius: 6px; background: var(--store-card-background); transition: background-color 0.2s, border-color 0.2s; }
+.storeItem { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 14px; border: 3px solid var(--store-border); border-radius: 6px; background: var(--store-card-background); transition: border-color 0.2s; }
 .storeItem:hover { border-color: var(--gold-light); }
-.storeSelected, .storeItem:focus-within { background: color-mix(in srgb, var(--ivory) 24%, var(--deep-brown)); border-color: var(--ivory); }
-.storeBrand { display: grid; place-items: center; width: 80px; aspect-ratio: 1; border: 1px solid var(--store-rule); border-radius: 4px; background: var(--deep-brown); }
-.storeBrand img { display: block; width: 64px; height: auto; }
+.storeSelected, .storeItem:focus-within { border-color: var(--ivory); }
+.storeBrand { width: 80px; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--store-rule); border-radius: 4px; background: var(--store-logo-background); }
+.storeBrand img { display: block; width: 100%; height: auto; }
 .storeDetails { min-width: 0; }
 .storeTopline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; color: var(--gold-light); font-size: 13px; line-height: 1.5; }
 .coordinateNote { color: var(--text-muted); font-size: 11px; }
@@ -71,7 +72,7 @@ a.phone:hover { color: var(--accent-text); }
 .mapState { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; gap: 14px; color: var(--text-muted); background: var(--surface); font-size: 14px; text-align: center; }
 .mapState .mapStateTitle { margin-top: 4px; color: var(--ivory); font-size: 18px; }
 .mapNotice { position: absolute; z-index: 3; inset: 22px 22px auto; padding: 12px 16px; border: 2px solid var(--store-border); border-radius: 6px; background: var(--surface); color: var(--text-primary); font-size: 13px; text-align: center; }
-.selectedCard { position: absolute; z-index: 5; bottom: 24px; left: 24px; right: 24px; max-width: 400px; padding: 16px 20px 20px; border: 2px solid var(--store-border); border-radius: 6px; background: var(--surface); color: var(--text-primary); color-scheme: dark; }
+.selectedCard { position: absolute; z-index: 5; bottom: 24px; left: 24px; right: 24px; max-width: 400px; padding: 16px 20px 20px; border: 2px solid var(--store-border); border-radius: 6px; background: var(--store-card-background); color: var(--text-primary); color-scheme: dark; }
 .cardTopline { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
 .cardIdentity { min-width: 0; }
 .cardIdentity > span { display: block; margin-bottom: 4px; }
@@ -81,10 +82,10 @@ a.phone:hover { color: var(--accent-text); }
 .cardActions { margin-top: 16px; }
 .cardDirections { min-height: 44px; padding-inline: 17px; gap: 16px; margin-left: auto; font-size: 14px; }
 .cardLocationNote { margin-top: 6px; color: var(--accent-text); font-size: 12px; }
-.pin { --pin-fill: var(--deep-brown); --pin-stroke: var(--gold-light); position: relative; display: block; width: 56px; height: 70px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.pin { --pin-fill: var(--store-logo-background); --pin-stroke: var(--gold-light); position: relative; display: block; width: 56px; height: 70px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .pinShape { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; fill: var(--pin-fill); stroke: var(--pin-stroke); stroke-width: 3.5; stroke-linejoin: round; filter: drop-shadow(0 2px 2px rgb(17 17 15 / 28%)); pointer-events: none; }
-.pin img { position: absolute; top: 19px; left: 8px; display: block; width: 40px; height: 18px; object-fit: contain; pointer-events: none; }
-.pinSelected { --pin-fill: var(--surface-elevated); --pin-stroke: var(--ivory); }
+.pin img { position: absolute; top: 6px; left: 6px; display: block; width: 44px; height: 44px; border-radius: 50%; pointer-events: none; }
+.pinSelected { --pin-stroke: var(--ivory); }
 .pin:focus-visible { outline: none; }
 .pin:focus-visible .pinShape { stroke: var(--ivory); stroke-width: 4.5; filter: drop-shadow(0 0 4px var(--gold-light)); }
 .storeSelect, .selectedCard h3 { word-break: normal; overflow-wrap: anywhere; }
@@ -126,7 +127,7 @@ a.phone:hover { color: var(--accent-text); }
   .mapNotice { top: 68px; inset-inline: 12px; }
   .pin { width: 44px; height: 54px; }
   .pinShape { inset: auto 2px 0; width: 40px; height: 50px; }
-  .pin img { top: 18px; left: 8px; width: 28px; height: 13px; }
+  .pin img { width: 32px; height: 32px; }
 }
 
 @media (max-width: 499px) {

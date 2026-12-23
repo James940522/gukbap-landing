@@ -19,25 +19,16 @@ export function StoreOpeningNotice({
   return (
     <div className={styles.notice}>
       <header className={styles.header}>
-        <div className={styles.artwork} aria-hidden="true">
-          <span className={styles.orbit} />
-          <Image
-            src="/images/bowls/pork-top.webp"
-            alt=""
-            width={360}
-            height={360}
-            sizes="(max-width: 359px) 120px, (max-width: 767px) 132px, 240px"
-            className={styles.bowl}
-          />
-        </div>
-        <div className={styles.heroCopy}>
-          <h2 id="store-opening-notice-title" className={styles.title}>전국 가맹점 현황</h2>
-        </div>
+        <Image
+          src="/images/bowls/pork-top.webp"
+          alt=""
+          width={360}
+          height={360}
+          sizes="(max-width: 359px) 100px, (max-width: 767px) 112px, 180px"
+          className={styles.bowl}
+        />
+        <h2 id="store-opening-notice-title" className={`display-font ${styles.title}`}>전국 가맹점 현황</h2>
       </header>
-
-      <div className={styles.summary}>
-        <span className={styles.summaryTotal}>가맹점 <strong>{stores.length}</strong><span>곳</span></span>
-      </div>
 
       <div className={styles.directory}>
         <div className={styles.directoryHeading}>
@@ -45,16 +36,19 @@ export function StoreOpeningNotice({
             <h3>지역별 매장 안내</h3>
             <p className={styles.description}>{description}</p>
           </div>
-          <span className={styles.scrollHint} aria-label="아래로 내려 전체 가맹점을 확인하세요">전체 목록 <span aria-hidden="true">↓</span></span>
+          <span className={styles.summaryTotal}>가맹점 <strong>{stores.length}</strong>곳</span>
         </div>
         <ul className={styles.stores} aria-label="전국 가맹점 목록">
           {stores.map((store) => (
             <li key={store.id} className={styles.store}>
               <div className={styles.storeBody}>
-                <span className={styles.storeLabel}><span className={styles.storeRegion}>{store.region}</span>{" "}<span className={styles.storeName}>{store.name}</span></span>
+                <span className={styles.storeLabel}>
+                  <span className={styles.storeRegion}>{store.region}</span>{" "}
+                  <span className={styles.storeName}>{store.name}</span>
+                </span>
               </div>
               <div className={styles.storeSignature} aria-hidden="true">
-                <Image src="/images/logos/ddukson-gukbap.png" alt="" width={54} height={22} sizes="54px" />
+                <Image src="/images/logos/ddukson-gukbap.png" alt="" width={80} height={32} sizes="(max-width: 767px) 34px, 42px" />
               </div>
             </li>
           ))}
