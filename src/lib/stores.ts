@@ -147,7 +147,8 @@ export function cleanStoreAddress(address: string): string {
   if (road) {
     const detail = normalized.slice(road[0].length).replace(/^[,\s]+/u, "");
     const isBuildingDetail = /^(?:상가(?:동|\s|$)|(?:제\s*)?[\p{L}\d-]+\s*동(?=[,\s]|$)|(?:지하\s*|지상\s*)?[A-Za-z]?\d+\s*층(?=[,\s]|$)|지층(?=[,\s]|$)|\d+(?:-\d+)?(?:\s*,\s*\d+(?:-\d+)?)*\s*호(?=[,\s]|$))/u;
-    if (!detail || isBuildingDetail.test(detail)) {
+    const namedBuilding = /^[\p{L}\d-]+빌딩(?=[,\s]|$)/u;
+    if (!detail || isBuildingDetail.test(detail) || namedBuilding.test(detail)) {
       const roadName = road[1].replace(/(\S+)\s+(\d+(?:번)?길)$/u, (full, stem: string, suffix: string) =>
         /(?:특별시|광역시|도|시|군|구|읍|면)$/u.test(stem) ? full : `${stem}${suffix}`);
       return `${roadName} ${road[2]}`;
