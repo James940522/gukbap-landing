@@ -27,6 +27,20 @@ const store = {
   latitude: 37.5, longitude: 127, phone: "02-1234-5678", status: "OPEN", coordinateStatus: "provided",
 };
 
+test("popup lists only public store IDs and unmodified branch names in numeric order", () => {
+  const { getStoreNotices } = loadTypeScript("src/lib/store-notice.ts");
+  const notices = getStoreNotices([
+    { ...store, id: "10", name: "광주경안점" },
+    { ...store, id: "1", status: "CLOSED" },
+    { ...store, id: "2", region: "강원도", name: "춘천점" },
+    { ...store, id: "3", address: "   " },
+  ]);
+  assert.deepEqual(structuredClone(notices), [
+    { id: "2", name: "춘천점" },
+    { id: "10", name: "광주경안점" },
+  ]);
+});
+
 test("server-provided store name, address and telephone are present before API or map code runs", () => {
   const react = requireDependency("react");
   const { StoreMapSection } = loadTypeScript("src/components/sections/StoreMapSection.tsx", {}, {

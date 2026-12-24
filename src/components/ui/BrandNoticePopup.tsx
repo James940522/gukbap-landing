@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { StoreOpeningNotice, type StoreNoticeGroup } from "./StoreOpeningNotice";
+import type { StoreNotice } from "@/lib/store-notice";
+import { StoreOpeningNotice } from "./StoreOpeningNotice";
 import styles from "./BrandNoticePopup.module.css";
 
 const brandNotices = [
@@ -41,25 +42,25 @@ const brandNotices = [
     ],
   },
 ];
-const emptyStoreGroups: StoreNoticeGroup[] = [];
+const emptyStoreNotices: StoreNotice[] = [];
 
 // One native dialog coordinates all notices after the fullscreen intro has unmounted.
 export function BrandNoticePopup({
   delayMs = 0,
-  storeGroups = emptyStoreGroups,
+  storeNotices = emptyStoreNotices,
 }: {
   delayMs?: number;
-  storeGroups?: StoreNoticeGroup[];
+  storeNotices?: StoreNotice[];
 }) {
   const notices = useMemo(() => [
-    ...(storeGroups.length ? [{
+    ...(storeNotices.length ? [{
       kind: "stores" as const,
       id: "store-openings",
       storageKey: "ddukson-store-openings-notice-hidden-until",
       title: "전국 가맹점 현황",
     }] : []),
     ...brandNotices,
-  ], [storeGroups]);
+  ], [storeNotices]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [hideToday, setHideToday] = useState<Record<string, boolean>>({});
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
@@ -161,10 +162,7 @@ export function BrandNoticePopup({
             data-notice-id={notice.id} aria-label={notice.title}>
             {notice.kind === "stores" ? (
               <div className={styles.poster}>
-                <StoreOpeningNotice
-                  groups={storeGroups}
-                  description="지역별 뚝손국밥 가맹점을 한눈에 확인하세요."
-                />
+                <StoreOpeningNotice stores={storeNotices} />
               </div>
             ) : (
               <figure className={styles.poster}>

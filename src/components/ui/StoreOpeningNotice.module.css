@@ -53,25 +53,15 @@
 .directoryHeading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 2px;
-  border-bottom: 1px solid var(--border-gold);
+  gap: 14px;
+  padding-block: 10px;
 }
 
-.directoryHeading h3 {
-  color: var(--ivory);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: -0.035em;
-}
-
-.description {
-  margin-top: 3px;
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.5;
+.directoryHeading::before,
+.directoryHeading::after {
+  flex: 1;
+  border-top: 1px solid var(--border-gold);
+  content: "";
 }
 
 .summaryTotal {
@@ -96,8 +86,8 @@
 .stores {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  margin: 12px 0 0;
+  gap: 6px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -106,7 +96,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 76px;
+  min-height: 60px;
   overflow: hidden;
   border: 1px solid var(--gold);
   border-radius: 5px;
@@ -135,24 +125,16 @@
   content: "";
 }
 
-.storeLabel {
+.storeName {
   min-width: 0;
-  font-size: 13px;
-  line-height: 1.35;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.25;
   letter-spacing: -0.035em;
   text-align: center;
-  word-break: keep-all;
+  word-break: normal;
   overflow-wrap: anywhere;
-}
-
-.storeRegion {
-  color: var(--gold-dark);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.storeName {
-  font-weight: 750;
+  text-wrap: balance;
 }
 
 .storeSignature {
@@ -160,7 +142,7 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  height: 24px;
+  height: 22px;
   border-top: 1px solid var(--gold);
   background: var(--background-deep);
 }
@@ -173,17 +155,17 @@
 }
 
 .closingLine {
-  padding-block: 14px;
+  padding-block: 10px;
   color: var(--text-light);
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.5;
   text-align: center;
 }
 
 @media (max-width: 767px) {
   .header {
-    min-height: 80px;
-    padding: 14px 12px;
+    min-height: 72px;
+    padding: 12px;
   }
 
   .header::before {
@@ -191,104 +173,80 @@
   }
 
   .title {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .bowl {
-    right: calc(12% - 56px);
-    width: 112px;
+    right: calc(12% - 50px);
+    width: 100px;
   }
 
   .directory {
-    padding-inline: 8px;
+    padding-inline: 6px;
   }
 
   .directoryHeading {
-    gap: 6px;
-    padding: 10px 2px;
-  }
-
-  .directoryHeading h3 {
-    font-size: 13px;
-  }
-
-  .description {
-    font-size: 11px;
-    letter-spacing: -0.02em;
+    gap: 10px;
+    padding-block: 8px;
   }
 
   .summaryTotal {
     gap: 3px;
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .summaryTotal strong {
     margin-left: 2px;
-    font-size: 28px;
+    font-size: 25px;
   }
 
   .stores {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5px;
-    margin-top: 10px;
+    gap: 4px;
   }
 
   .store {
-    min-height: 58px;
-    border-radius: 4px;
+    min-height: 48px;
+    border-radius: 3px;
   }
 
   .storeBody {
-    padding: 0 2px;
-  }
-
-  .storeLabel {
-    font-size: clamp(10px, 3vw, 12px);
-    line-height: 1.15;
-  }
-
-  .storeRegion {
-    display: block;
-    margin-bottom: 1px;
-    font-size: 10px;
+    padding: 0 1px;
   }
 
   .storeName {
-    display: block;
-    word-break: normal;
-    text-wrap: balance;
+    font-size: clamp(10px, 2.8vw, 11px);
+    line-height: 1.2;
+  }
+
+  .storeName[data-long] {
+    font-size: clamp(10px, 2.55vw, 11px);
+    letter-spacing: -0.05em;
   }
 
   .storeSignature {
-    height: 18px;
+    height: 16px;
   }
 
   .storeSignature img {
-    width: 34px;
+    width: 30px;
+  }
+
+  .closingLine {
+    font-size: 11px;
   }
 }
 
 @media (max-width: 359px) {
   .header {
-    min-height: 76px;
+    min-height: 68px;
   }
 
   .title {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .bowl {
-    right: -16px;
-    width: 100px;
-  }
-
-  .description {
-    font-size: 10px;
-    text-wrap: balance;
-  }
-
-  .storeRegion {
-    margin-bottom: 0;
-    font-size: 9px;
+    right: -12px;
+    width: 90px;
   }
 }

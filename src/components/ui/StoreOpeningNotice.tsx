@@ -1,21 +1,8 @@
 import Image from "next/image";
+import type { StoreNotice } from "@/lib/store-notice";
 import styles from "./StoreOpeningNotice.module.css";
 
-export type StoreNoticeGroup = {
-  region: string;
-  stores: { id: string; name: string; note?: string }[];
-};
-
-export function StoreOpeningNotice({
-  groups,
-  description,
-}: {
-  groups: StoreNoticeGroup[];
-  description: string;
-}) {
-  const stores = groups.flatMap((group) => group.stores.map((store) => ({ ...store, region: group.region })))
-    .sort((a, b) => a.id.localeCompare(b.id, "ko", { numeric: true }));
-
+export function StoreOpeningNotice({ stores }: { stores: StoreNotice[] }) {
   return (
     <div className={styles.notice}>
       <header className={styles.header}>
@@ -24,31 +11,26 @@ export function StoreOpeningNotice({
           alt=""
           width={360}
           height={360}
-          sizes="(max-width: 359px) 100px, (max-width: 767px) 112px, 180px"
+          sizes="(max-width: 359px) 90px, (max-width: 767px) 100px, 180px"
           className={styles.bowl}
         />
         <h2 id="store-opening-notice-title" className={`display-font ${styles.title}`}>전국 가맹점 현황</h2>
       </header>
 
       <div className={styles.directory}>
-        <div className={styles.directoryHeading}>
-          <div>
-            <h3>지역별 매장 안내</h3>
-            <p className={styles.description}>{description}</p>
-          </div>
+        <h3 className={styles.directoryHeading}>
           <span className={styles.summaryTotal}>가맹점 <strong>{stores.length}</strong>곳</span>
-        </div>
+        </h3>
         <ul className={styles.stores} aria-label="전국 가맹점 목록">
           {stores.map((store) => (
             <li key={store.id} className={styles.store}>
               <div className={styles.storeBody}>
-                <span className={styles.storeLabel}>
-                  <span className={styles.storeRegion}>{store.region}</span>{" "}
-                  <span className={styles.storeName}>{store.name}</span>
+                <span className={styles.storeName} data-long={store.name.length >= 7 || undefined}>
+                  {store.name}
                 </span>
               </div>
               <div className={styles.storeSignature} aria-hidden="true">
-                <Image src="/images/logos/ddukson-gukbap.png" alt="" width={80} height={32} sizes="(max-width: 767px) 34px, 42px" />
+                <Image src="/images/logos/ddukson-gukbap.png" alt="" width={80} height={32} sizes="(max-width: 767px) 30px, 42px" />
               </div>
             </li>
           ))}

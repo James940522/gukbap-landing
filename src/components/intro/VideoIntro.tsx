@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandNoticePopup } from "@/components/ui/BrandNoticePopup";
-import type { StoreNoticeGroup } from "@/components/ui/StoreOpeningNotice";
+import type { StoreNotice } from "@/lib/store-notice";
 import { INTRO_MODE } from "./intro.constants";
 import styles from "./VideoIntro.module.css";
 
@@ -48,7 +48,7 @@ function shouldSkipIntro() {
 }
 
 // Keep the server-rendered homepage in place; remove only the finished overlay.
-export function VideoIntro({ storeNoticeGroups = [] }: { storeNoticeGroups?: StoreNoticeGroup[] }) {
+export function VideoIntro({ storeNotices }: { storeNotices?: StoreNotice[] }) {
   const [state, setState] = useState<"pending" | "playing" | "finished" | "skipped">("pending");
   const finish = useCallback(() => setState("finished"), []);
   const skip = useCallback(() => setState("skipped"), []);
@@ -66,7 +66,7 @@ export function VideoIntro({ storeNoticeGroups = [] }: { storeNoticeGroups?: Sto
       {state === "finished" || state === "skipped" ? (
         <BrandNoticePopup
           delayMs={POPUP_DELAY_MS}
-          storeGroups={storeNoticeGroups}
+          storeNotices={storeNotices}
         />
       ) : state === "playing" ? (
         <VideoIntroPlayer onComplete={finish} onSkip={skip} />

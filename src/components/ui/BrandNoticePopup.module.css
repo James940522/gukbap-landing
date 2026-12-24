@@ -183,22 +183,25 @@
 
   .controls.storeControls {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 10px;
-    padding: 8px 12px 6px;
+    gap: 2px 8px;
+    padding: 6px 8px 4px;
   }
 
   .storeMapLink {
     grid-column: 1 / -1;
     grid-row: 1;
     justify-content: space-between;
+    font-size: 12px;
   }
 
   .storeControls .hideToday {
     grid-row: 2;
+    font-size: 12px;
   }
 
   .storeControls .close {
     grid-row: 2;
+    font-size: 13px;
   }
 
   .content:not(:first-child) {
